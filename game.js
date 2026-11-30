@@ -1,6 +1,12 @@
 const DECKS2 = window.DECKS;
+const PARTY_DECKS = window.PARTY_DECKS;
+const PARTY_KEYS = Object.keys(PARTY_DECKS);
+const DECK_KEYS = ["MIX", ...Object.keys(DECKS2), "Party", ...PARTY_KEYS];
 const TINTS2 = window.TINTS;
 const t = (key, values) => I18n.t(key, values);
+const isPartyDeck = key => key === "Party" || Object.hasOwn(PARTY_DECKS, key);
+const isPartyCard = card => isPartyDeck(card.__deck) || card.id?.startsWith('party-');
+const deckTitle = key => isPartyDeck(key) ? t(key[0].toLowerCase() + key.slice(1) + 'Title') : key || '—';
 
 let cadence = new AdCadence();
 let transitionTimer = null;
@@ -22,6 +28,7 @@ const State = {
 
 const el = {
   menu: document.getElementById("menuScreen"),
+  party: document.getElementById("partyScreen"),
   about: document.getElementById("aboutScreen"),
   game: document.getElementById("gameScreen"),
   history: document.getElementById("historyScreen"),
@@ -45,7 +52,7 @@ const el = {
 };
 
 function setDeckTheme(key){
-  if(key) document.body.setAttribute("data-deck", key);
+  if(key) document.body.setAttribute("data-deck", isPartyDeck(key) ? "Party" : key);
   else document.body.removeAttribute("data-deck");
 }
 
@@ -54,15 +61,18 @@ function showScreen(name){
   cancelTransition();
   dismissAd();
   el.menu.classList.toggle("active", name === "menu");
+  el.party.classList.toggle("active", name === "party");
   el.about.classList.toggle("active", name === "about");
   el.game.classList.toggle("active", name === "game");
   el.history.classList.toggle("active", name === "history");
   el.best.classList.toggle("active", name === "best");
   if(name === "menu") el.menu.scrollTop = 0;
+  if(name === "party") el.party.scrollTop = 0;
   State.viewMode = name;
   document.body.setAttribute("data-view", name);
 
   if(name === "menu" || name === "about") setDeckTheme("");
+  if(name === "party") setDeckTheme("Party");
 
   updateButtons();
   saveGame();
@@ -77,10 +87,11 @@ function buildMenu(){
   const bTotal = totalCount(State.bests);
   const items = [
     { title:t('mixTitle'), sub:t('mixSubtitle'), icon:'assets/mix.png', action:()=>startMixedGame(), big:true },
-    ...['Dating', 'Spicy', 'Couples', 'Party'].map(key => ({
+    ...Object.keys(DECKS2).map(key => ({
       title:t(key.toLowerCase() + 'Title'), sub:t(key.toLowerCase() + 'Subtitle'),
       icon:`assets/${key.toLowerCase()}.png`, action:()=>startGame(key)
     })),
+    { title:t('partyTitle'), sub:t('partySubtitle'), icon:'assets/party.png', action:()=>showScreen('party') },
     { title:t('historyTitle'), sub:t('historySubtitle', {count:hTotal}), icon:'assets/history.png', action:()=>openDeckPicker('history') },
     { title:t('bestTitle'), sub:t('bestSubtitle', {count:bTotal}), icon:'assets/best.png', action:()=>openDeckPicker('best') }
   ];
@@ -98,12 +109,11 @@ function buildMenu(){
 }
 
 function openDeckPicker(mode){
-  const keys = ["MIX","Dating","Spicy","Couples","Party"];
   const store = (mode==="history") ? State.histories : State.bests;
 
   let dk = State.deckKey || "Dating";
   if(!store[dk] || !store[dk].length){
-    dk = keys.find(k => store[k] && store[k].length) || "Dating";
+    dk = DECK_KEYS.find(k => store[k] && store[k].length) || "Dating";
   }
   openList(mode, dk);
 }
@@ -134,16 +144,17 @@ function updateButtons(){
   }
 }
 
-function startGame(deckKey){
+function startGame(deckKey, sources = {[deckKey]: DECKS2[deckKey] || PARTY_DECKS[deckKey]}){
   cadence.newDeck();
   setDeckTheme(deckKey);
 
   State.deckKey = deckKey;
-  State.cards = shuffle([...DECKS2[deckKey]].map(c => ({...c, __deck: deckKey})));
+  State.cards = shuffle(Object.entries(sources).flatMap(([key, cards]) =>
+    cards.map(card => ({...card, __deck:key}))));
   State.index = 0;
   if(!State.histories[deckKey]) State.histories[deckKey] = [];
   if(!State.bests[deckKey]) State.bests[deckKey] = [];
-  el.deckName.textContent = t('deckLabel', {deck:deckKey});
+  el.deckName.textContent = t('deckLabel', {deck:deckTitle(deckKey)});
   showScreen("game");
   renderStack();
   updateProgress();
@@ -151,25 +162,7 @@ function startGame(deckKey){
 }
 
 function startMixedGame(){
-  cadence.newDeck();
-  setDeckTheme("MIX");
-
-  State.deckKey = "MIX";
-  const mixed = [
-    ...DECKS2["Dating"].map(c => ({...c, __deck:"Dating"})),
-    ...DECKS2["Spicy"].map(c => ({...c, __deck:"Spicy"})),
-    ...DECKS2["Couples"].map(c => ({...c, __deck:"Couples"})),
-    ...DECKS2["Party"].map(c => ({...c, __deck:"Party"}))
-  ];
-  State.cards = shuffle([...mixed]);
-  State.index = 0;
-  if(!State.histories["MIX"]) State.histories["MIX"] = [];
-  if(!State.bests["MIX"]) State.bests["MIX"] = [];
-  el.deckName.textContent = t('deckLabel', {deck:'MIX'});
-  showScreen("game");
-  renderStack();
-  updateProgress();
-  buildMenu();
+  startGame("MIX", DECKS2);
 }
 
 function openList(mode, deckKey){
@@ -179,12 +172,12 @@ function openList(mode, deckKey){
   setDeckTheme(deckKey === "MIX" ? "Dating" : deckKey);
 
   if(mode==="history"){
-    el.historyName.textContent = t('historyLabel', {deck:deckKey});
+    el.historyName.textContent = t('historyLabel', {deck:deckTitle(deckKey)});
     showScreen("history");
     renderViewCard();
     updateViewPos();
   } else {
-    el.bestName.textContent = t('bestLabel', {deck:deckKey});
+    el.bestName.textContent = t('bestLabel', {deck:deckTitle(deckKey)});
     showScreen("best");
     renderViewCard();
     updateViewPos();
@@ -199,7 +192,7 @@ function renderStack(){
   const next = State.cards[State.index + 1];
   if(next) el.deck.appendChild(makeCard(next, true, "game"));
   if(top)  el.deck.appendChild(makeCard(top, false, "game"));
-  if(!top){ showScreen("menu"); buildMenu(); }
+  if(!top) leaveGame();
   updateButtons();
 }
 
@@ -214,18 +207,19 @@ function applyCardTint(innerEl, card){
 
 function deckIconForCard(card){
   const key = card.__deck || State.viewDeckKey || State.deckKey;
+  if(isPartyDeck(key)) return "assets/party.png";
   const icons = {
     MIX: "assets/mix.png",
     Dating: "assets/dating.png",
     Spicy: "assets/spicy.png",
-    Couples: "assets/couples.png",
-    Party: "assets/party.png"
+    Couples: "assets/couples.png"
   };
   return icons[key] || icons[State.deckKey] || icons[State.viewDeckKey] || "";
 }
 
 function makeCard(card, isBehind, mode){
   const content = I18n.cardText(card);
+  const choosing = content.dare && !card.choice && mode === "game";
   const wrap = document.createElement("div");
   wrap.className = "swipeCard";
   if(card.__emptyView) wrap.dataset.emptyView = "true";
@@ -245,8 +239,29 @@ function makeCard(card, isBehind, mode){
       <span></span>
     </div>
   `;
-  inner.querySelector('.title').textContent = content.title;
-  inner.querySelector('.desc').textContent = content.desc;
+  const title = inner.querySelector('.title');
+  title.textContent = card.choice ? t(card.choice === 'dare' ? 'dareChoice' : 'truthChoice') : content.title;
+  inner.querySelector('.desc').textContent = choosing ? '' : card.choice === 'dare' ? content.dare : content.desc;
+  if(choosing && !isBehind){
+    const choices = document.createElement('div');
+    choices.className = 'cardChoices';
+    for(const choice of ['truth', 'dare']){
+      const button = document.createElement('button');
+      button.className = 'ctrl';
+      button.type = 'button';
+      button.textContent = t(choice + 'Choice');
+      button.addEventListener('click', ()=>{
+        if(transitionTimer !== null || adActive || webBreakActive) return;
+        card.choice = choice;
+        renderStack();
+        el.deck.querySelector('.swipeCard:last-child .title').focus();
+        saveGame();
+      });
+      choices.appendChild(button);
+    }
+    inner.querySelector('.desc').after(choices);
+  }
+  title.tabIndex = -1;
   inner.querySelector('.foot span').textContent = content.foot || '';
   wrap.appendChild(inner);
 
@@ -298,7 +313,7 @@ function attachSwipeGame(cardEl){
 
   cardEl.addEventListener("pointerdown", (e)=>{
     if(transitionTimer !== null || adActive || webBreakActive) return;
-    if(e.target && e.target.closest && e.target.closest(".starBtn")) return;
+    if(e.target.closest("button")) return;
     dragging=true;
     cardEl.setPointerCapture(e.pointerId);
     sx=e.clientX; sy=e.clientY;
@@ -410,10 +425,11 @@ function pushHistory(otsus, maybeBest){
 function undoHistoryForIndex(idx){
   const dk = State.deckKey;
   const h = State.histories[dk] || [];
-  const last = h[h.length - 1];
+  const position = dk === 'MIX' ? h.findLastIndex(entry => !isPartyCard(entry.card)) : h.length - 1;
+  const last = h[position];
   if(!last || last.idx !== idx) return;
 
-  h.pop();
+  h.splice(position, 1);
 
   if(last.addedBest){
     const key = cardKey(last.card);
@@ -561,7 +577,14 @@ function viewStep(dir){
 el.brandHome.addEventListener("click", ()=>{ showScreen("menu"); buildMenu(); });
 el.aboutBtn.addEventListener("click", ()=>{ showScreen("about"); });
 
-el.btnMenu.addEventListener("click", ()=>{ showScreen("menu"); buildMenu(); });
+function leaveGame(){
+  showScreen(State.viewMode === "game" && isPartyDeck(State.deckKey) ? "party" : "menu");
+  buildMenu();
+}
+
+el.btnMenu.addEventListener("click", leaveGame);
+document.querySelectorAll('#partyGrid button').forEach(button =>
+  button.addEventListener('click', ()=>startGame(button.dataset.deck)));
 
 el.btnNext.addEventListener("click", ()=>{
   if(adActive){ dismissAd(); updateButtons(); return; }
@@ -620,17 +643,34 @@ function restoreGame(){
     const s = saved?.state;
     const validCard = c => c && typeof c.title === 'string' && typeof c.desc === 'string';
     const validMap = map => map && typeof map === 'object' && Object.entries(map).every(([key, entries]) =>
-      ['MIX', ...Object.keys(DECKS2)].includes(key) && Array.isArray(entries) && entries.every(e => validCard(e.card)));
+      DECK_KEYS.includes(key) && Array.isArray(entries) && entries.every(e => validCard(e.card)));
     if(!s || !Array.isArray(s.cards) || !s.cards.every(validCard) || !Number.isInteger(s.index)
       || s.index < 0 || s.index > s.cards.length || !validMap(s.histories) || !validMap(s.bests)
-      || (s.deckKey !== null && !['MIX', ...Object.keys(DECKS2)].includes(s.deckKey))) return;
+      || (s.deckKey !== null && !DECK_KEYS.includes(s.deckKey))) return;
     Object.assign(State, {deckKey:s.deckKey, cards:s.cards, index:s.index, histories:s.histories, bests:s.bests});
+    if(s.viewMode === 'party') State.viewMode = 'party';
     State.cards.forEach(I18n.migrate);
     for(const store of [State.histories, State.bests]) {
       Object.values(store).flat().forEach(entry => I18n.migrate(entry.card));
     }
     cadence = new AdCadence(saved.cadence);
+    if(State.deckKey === 'MIX') removePartyFromSavedMix();
   } catch(error){ console.warn('Saved game could not be restored', error); }
+}
+
+function removePartyFromSavedMix(){
+  const cards = State.cards;
+  if(!cards.some(isPartyCard)) return;
+
+  const positions = [0];
+  for(const card of cards) positions.push(positions[positions.length - 1] + Number(!isPartyCard(card)));
+  for(const entry of State.histories.MIX || []){
+    const original = cards[entry.idx];
+    if(original && original.id === entry.card.id && !isPartyCard(original)) entry.idx = positions[entry.idx];
+  }
+  State.index = positions[State.index];
+  cadence.highest = positions[clamp(cadence.highest + 1, 0, cards.length)] - 1;
+  State.cards = cards.filter(card => !isPartyCard(card));
 }
 
 function showAdCard(){
@@ -669,7 +709,7 @@ window.onNativeAdFinished = request => {
 window.androidBack = () => {
   if(adActive){ dismissAd(); updateButtons(); return true; }
   if(State.viewMode === 'menu') return false;
-  showScreen('menu'); buildMenu(); return true;
+  leaveGame(); return true;
 };
 window.setPrivacyOptionsRequired = required => {
   document.getElementById('privacyOptions').hidden = !required;
@@ -686,7 +726,9 @@ restoreGame();
 I18n.apply();
 refreshLanguageLabels();
 buildMenu();
-if(State.cards.length && State.index < State.cards.length){
+if(State.viewMode === 'party'){
+  showScreen('party');
+} else if(State.cards.length && State.index < State.cards.length){
   setDeckTheme(State.deckKey);
   showScreen('game');
   renderStack();
@@ -697,9 +739,9 @@ if(State.cards.length && State.index < State.cards.length){
 
 // Re-render translated text without changing shuffled cards, position or ad cadence.
 function refreshLanguageLabels(){
-  el.deckName.textContent = t('deckLabel', {deck:State.deckKey || '—'});
-  el.historyName.textContent = t('historyLabel', {deck:State.viewDeckKey || '—'});
-  el.bestName.textContent = t('bestLabel', {deck:State.viewDeckKey || '—'});
+  el.deckName.textContent = t('deckLabel', {deck:deckTitle(State.deckKey)});
+  el.historyName.textContent = t('historyLabel', {deck:deckTitle(State.viewDeckKey)});
+  el.bestName.textContent = t('bestLabel', {deck:deckTitle(State.viewDeckKey)});
 }
 document.getElementById('languageToggle').addEventListener('click', () => {
   cancelTransition();

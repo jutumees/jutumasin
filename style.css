@@ -177,6 +177,17 @@ body[data-view="menu"] #menuScreen.active{
   pointer-events:none;
 }
 .choiceText{min-width:0}
+#partyScreen{overflow-y:auto;overscroll-behavior:contain}
+#partyHeading{margin:0}
+.partyGrid{grid-template-columns:1fr}
+.partyGrid .choice{
+  grid-template-columns:1fr;min-height:72px;text-align:left;font:inherit;color:var(--text);
+  background:linear-gradient(180deg,rgba(185,120,255,.16),rgba(0,0,0,.26));
+  border-color:rgba(185,120,255,.32);
+}
+.partyGrid strong,.partyGrid small{display:block}
+.partyGrid small{margin-top:4px;color:var(--muted)}
+.partyGrid .choice:focus-visible,.cardChoices button:focus-visible{outline:2px solid var(--pink);outline-offset:-3px}
 .choice.big{
   grid-column:1 / -1;
   min-height:120px;
@@ -360,6 +371,8 @@ body[data-deck="MIX"] .inner{
 }
 body[data-view="menu"] .controls{display:none}
 body:not([data-view="menu"]) .controls{display:flex}
+body[data-view="party"] #btnBack,body[data-view="party"] #btnNext{display:none}
+.cardChoices{display:flex;gap:12px;width:min(290px,100%)}
 button.ctrl{
   appearance:none; cursor:pointer;
   border-radius:999px; padding:12px 16px;

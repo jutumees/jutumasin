@@ -41,3 +41,16 @@ test('original wording in pre-ID saves resolves to current cards in both languag
   assert.equal(context.window.I18n.cardText(saved).desc,et.decks[__deck].find(c=>c.id===id).desc);
  }
 });
+
+test('Party has 40 unique cards in each deck and every Truth or Dare card has two choices',()=>{
+ for(const locale of [et,en]){
+  for(const key of ['PartyTruth','PartyDare','PartyEveryone']){
+   const cards = locale.decks[key];
+   assert.equal(cards.length,40);
+   assert.equal(new Set(cards.map(card=>card.desc)).size,40);
+  }
+  const dares = locale.decks.PartyDare.map(card=>card.dare);
+  assert(dares.every(dare=>dare.trim()));
+  assert.equal(new Set(dares).size,40);
+ }
+});

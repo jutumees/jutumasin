@@ -6,6 +6,8 @@ const TINTS = {
 };
 
 // Canonical cards keep saves independent of the selected display language.
-window.DECKS = window.JUTUMASIN_LOCALES.et.decks;
+const {Dating, Spicy, Couples, PartyTruth, PartyDare, PartyEveryone} = window.JUTUMASIN_LOCALES.et.decks;
+window.DECKS = {Dating, Spicy, Couples};
+window.PARTY_DECKS = {PartyTruth, PartyDare, PartyEveryone};
 
 window.TINTS = TINTS;

@@ -920,3 +920,6 @@ body[data-deck="Party"] .starBtn{ border-color:rgba(110,175,255,.45); color:#9cc
 .modeTile:hover::before{ animation-duration:38s; }
 .partyTile:hover::before{ animation-duration:46s; }
 .choice.big:hover{ animation-duration:14s; }
+
+/* No entrance animation on swipe cards: a swiped-in card must stay solid (prevents dark flicker). */
+.swipeCard .inner > *,.swipeCard .cardPlayer{ animation:none !important; }

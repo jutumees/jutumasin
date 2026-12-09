@@ -913,3 +913,10 @@ body[data-deck="Party"] .starBtn{ border-color:rgba(110,175,255,.45); color:#9cc
 .wheelFrame.landed .wheelHub{ opacity:0; transition:opacity .25s; }
 #wheelStatus{ background:rgba(10,0,10,.92); border:1px solid rgba(255,77,166,.6); }
 #wheelStatus.winner{ color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+
+/* Calmer hearts: slow drift, fainter. */
+.modeTile::before{ opacity:.55; animation-duration:38s; }
+.partyTile::before{ animation-duration:46s; }
+.modeTile:hover::before{ animation-duration:38s; }
+.partyTile:hover::before{ animation-duration:46s; }
+.choice.big:hover{ animation-duration:14s; }

@@ -6,8 +6,10 @@ const TINTS = {
 };
 
 // Canonical cards keep saves independent of the selected display language.
-const {Dating, Spicy, Couples, PartyTruth, PartyDare, PartyEveryone} = window.JUTUMASIN_LOCALES.et.decks;
-window.DECKS = {Dating, Spicy, Couples};
-window.PARTY_DECKS = {PartyTruth, PartyDare, PartyEveryone};
+const {Dating, Spicy, Couples, PartyTruth, PartyDare, PartyDareOnly} = window.JUTUMASIN_LOCALES.et.decks;
+window.isHandRaise = card => /^(?:Tõsta käsi|Raise your hand)$/i.test(card.title.trim());
+window.DECKS = Object.fromEntries(Object.entries({Dating, Spicy, Couples})
+  .map(([key, cards]) => [key, cards.filter(card => !window.isHandRaise(card))]));
+window.PARTY_DECKS = {PartyTruth, PartyDare, PartyDareOnly};
 
 window.TINTS = TINTS;

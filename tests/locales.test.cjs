@@ -42,15 +42,16 @@ test('original wording in pre-ID saves resolves to current cards in both languag
  }
 });
 
-test('Party has 40 unique cards in each deck and every Truth or Dare card has two choices',()=>{
+test('Every active deck has at least 50 unique cards and Truth or Dare has two choices',()=>{
  for(const locale of [et,en]){
-  for(const key of ['PartyTruth','PartyDare','PartyEveryone']){
+  for(const key of ['Dating','Spicy','Couples','PartyTruth','PartyDare','PartyDareOnly']){
    const cards = locale.decks[key];
-   assert.equal(cards.length,40);
-   assert.equal(new Set(cards.map(card=>card.desc)).size,40);
+   assert(cards.length>=50,key);
+   assert.equal(new Set(cards.map(card=>card.desc)).size,cards.length);
+   assert(cards.every(card=>!/^(?:Tõsta käsi|Raise your hand)$/i.test(card.title)));
   }
   const dares = locale.decks.PartyDare.map(card=>card.dare);
   assert(dares.every(dare=>dare.trim()));
-  assert.equal(new Set(dares).size,40);
+  assert.equal(new Set(dares).size,dares.length);
  }
 });

@@ -25,7 +25,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await toggle.textContent(),'English');
   await toggle.click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
-  assert(await page.getByRole('heading',{name:'Start HERE'}).isVisible());
+  assert(await page.locator('#openDate').isVisible());
   await page.locator('#aboutBtn').click();
   assert((await page.locator('#aboutScreen').innerText()).includes('Recommended for ages 18+'));
   assert(!(await page.locator('#aboutScreen').innerText()).includes('renno.east@hotmail.com'));
@@ -38,7 +38,8 @@ const server=http.createServer((req,res)=>{
   assert(!(await page.locator('#aboutScreen').innerText()).includes('saved on this device'));
   assert.equal(await page.locator('#aboutScreen a[data-i18n="privacyPolicy"]').textContent(),'Chatmachine OÜ · Privacy policy');
   await page.locator('#btnMenu').click();
-  await page.getByRole('heading',{name:'Dating',exact:true}).click();
+  await page.locator('#openDate').click();
+  await page.getByRole('button',{name:/^Dating\b/}).click();
   const before=await page.evaluate(()=>({ids:State.cards.map(c=>c.id),index:State.index}));
   await toggle.click();
   await toggle.click();
@@ -48,7 +49,7 @@ const server=http.createServer((req,res)=>{
   await page.waitForTimeout(250);
   const favouriteId=await page.evaluate(()=>State.bests.Dating[0].card.id);
   await page.locator('#btnMenu').click();
-  await page.getByRole('heading',{name:'Favourites',exact:true}).click();
+  await page.getByRole('button',{name:/^Favourites\b/}).click();
   assert.equal(await page.locator('#bestDeck .desc').textContent(),await page.evaluate(id=>JUTUMASIN_LOCALES.en.decks.Dating.find(c=>c.id===id).desc,favouriteId));
   await toggle.click();
   assert.equal(await page.locator('#bestDeck .desc').textContent(),await page.evaluate(id=>JUTUMASIN_LOCALES.et.decks.Dating.find(c=>c.id===id).desc,favouriteId));
@@ -80,7 +81,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>State.viewMode),'game','legacy save resumes automatically');
   await page.locator('#btnMenu').click();
   assert.equal(await page.getByRole('heading',{name:'Resume game',exact:true}).count(),0);
-  await page.getByRole('heading',{name:'History',exact:true}).click();
+  await page.getByRole('button',{name:/^History\b/}).click();
   assert.equal(await page.locator('#historyDeck .desc').textContent(),await page.evaluate(()=>I18n.cardText(State.histories.Dating[0].card).desc));
   // Switching during an animation cancels it without advancing or recording twice.
   await page.reload();

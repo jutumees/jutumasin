@@ -1,1 +1,1 @@
-window.APP_VERSION = {"date":"30112026","build":13,"code":19};
+window.APP_VERSION = {"date":"09122026","build":14,"code":20};

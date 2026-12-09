@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.gstatic.com https://www.googletagservices.com https://*.googleadservices.com https://*.adtrafficquality.google; connect-src https:; frame-src 'self' https:; media-src https:; object-src 'none'; base-uri 'none'" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23ff4da6%22/><text x=%2232%22 y=%2242%22 font-size=%2232%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>JM</text></svg>">
   <title>Jutumasin</title>
-  <link rel="stylesheet" href="style.css?v=bd8461fd92bd" />
+  <link rel="stylesheet" href="style.css?v=754f59f27097" />
 </head>
 
 <body data-view="menu">
@@ -29,12 +29,28 @@
     <main>
       <section id="menuScreen" class="screen active">
         <div class="menuWrap">
-          <div class="grid" id="menuGrid"></div>
+          <div class="modeGrid">
+            <button type="button" class="modeTile dateTile" id="openDate">
+              <span class="modeArt" aria-hidden="true"><img src="assets/dating.png" alt=""></span>
+              <span class="modeName" data-i18n="dateTitle">Date</span>
+              <span class="modeHint" data-i18n="dateHint"></span>
+            </button>
+            <button type="button" class="modeTile partyTile" id="openParty">
+              <span class="modeArt" aria-hidden="true"><img src="assets/party.png" alt=""></span>
+              <span class="modeName" data-i18n="partyTitle">Party</span>
+              <span class="modeHint" data-i18n="partyHint"></span>
+            </button>
+          </div>
           <div class="aboutRow">
             <button class="aboutBtn" id="aboutBtn" type="button" data-i18n="about">Mängust</button>
             <div class="version" data-app-version></div>
           </div>
         </div>
+      </section>
+
+      <section id="dateScreen" class="screen menuPage" aria-labelledby="dateHeading">
+        <h2 id="dateHeading" class="screenHeading" data-i18n="dateTitle">Date</h2>
+        <div class="grid" id="menuGrid"></div>
       </section>
 
       <section id="aboutScreen" class="screen">
@@ -75,19 +91,33 @@
         <p class="version aboutVersion" data-app-version></p>
       </section>
 
-      <section id="partyScreen" class="screen" aria-labelledby="partyHeading">
-        <h2 id="partyHeading" data-i18n="partyTitle">Party</h2>
+      <section id="partyScreen" class="screen menuPage" aria-labelledby="partyHeading">
+        <h2 id="partyHeading" class="screenHeading" data-i18n="partyTitle">Party</h2>
         <div class="grid partyGrid" id="partyGrid">
           <button class="choice" type="button" data-deck="PartyTruth">
+            <span class="partyModeIcon" aria-hidden="true">❝</span>
             <span class="choiceText"><strong data-i18n="partyTruthTitle">Tõde või tõsi</strong><small data-i18n="partyTruthSubtitle"></small></span>
           </button>
           <button class="choice" type="button" data-deck="PartyDare">
+            <span class="partyModeIcon" aria-hidden="true">✦</span>
             <span class="choiceText"><strong data-i18n="partyDareTitle">Tõde või tegu</strong><small data-i18n="partyDareSubtitle"></small></span>
           </button>
-          <button class="choice" type="button" data-deck="PartyEveryone">
-            <span class="choiceText"><strong data-i18n="partyEveryoneTitle">Kõik räägivad</strong><small data-i18n="partyEveryoneSubtitle"></small></span>
+          <button class="choice" type="button" data-deck="PartyDareOnly">
+            <span class="partyModeIcon" aria-hidden="true">↯</span>
+            <span class="choiceText"><strong data-i18n="partyDareOnlyTitle">Tegu või tegu</strong><small data-i18n="partyDareOnlySubtitle"></small></span>
           </button>
         </div>
+      </section>
+
+      <section id="setupScreen" class="screen menuPage" aria-labelledby="setupHeading">
+        <h2 id="setupHeading" class="screenHeading"></h2>
+        <form id="playerForm" class="playerForm">
+          <label for="playerNames" data-i18n="playerNames"></label>
+          <p id="playerHelp" data-i18n="playerHelp"></p>
+          <textarea id="playerNames" rows="6" maxlength="800" autocomplete="off" spellcheck="false" aria-describedby="playerHelp playerError"></textarea>
+          <p id="playerError" role="alert"></p>
+          <button class="partyAction" type="submit" data-i18n="startParty"></button>
+        </form>
       </section>
 
       <section id="gameScreen" class="screen">
@@ -95,7 +125,19 @@
           <div class="stat" id="deckName">Tüüp: —</div>
           <div class="stat" id="progress">0</div>
         </div>
-        <div class="cardArea"><div class="deck" id="deck"></div></div>
+        <div class="cardArea">
+          <div class="deck" id="deck"></div>
+          <div id="wheelPanel" class="wheelPanel" hidden>
+            <div class="wheelFrame" aria-hidden="true">
+              <canvas id="playerWheel" width="1000" height="1000"></canvas>
+              <div class="wheelHub">✦</div>
+              <div class="wheelPointer"></div>
+            </div>
+            <p id="wheelStatus" role="status"></p>
+            <button class="partyAction" id="spinWheel" type="button" data-i18n="spinWheel"></button>
+            <button class="wheelEdit" id="editPlayers" type="button" data-i18n="editPlayers"></button>
+          </div>
+        </div>
       </section>
 
       <section id="historyScreen" class="screen">
@@ -122,14 +164,15 @@
     </div>
   </div>
 
-  <script src="version.js?v=063d713c615e"></script>
-  <script src="locales/et.js?v=719fbb304fbe"></script>
-  <script src="locales/en.js?v=f5873c545ae9"></script>
+  <script src="version.js?v=62b601c491e5"></script>
+  <script src="locales/et.js?v=5c9fcb8b2d56"></script>
+  <script src="locales/en.js?v=5696244721bd"></script>
   <script src="locales/legacy.js?v=8e3f7b459a74"></script>
   <script src="i18n.js?v=69bfab1045c2"></script>
-  <script src="decks.js?v=0d86fda825b1"></script>
+  <script src="decks.js?v=e78bec47352b"></script>
   <script src="ad-cadence.js?v=3b2a4ff8240c"></script>
-  <script src="game.js?v=b3220a86ca37"></script>
+  <script src="party-wheel.js?v=7d96ab004847"></script>
+  <script src="game.js?v=f882c87d8407"></script>
   <script src="card-idea.js?v=579a1d1de61f"></script>
   <script src="web-ads.js?v=04b1fa036f73"></script>
 </body>

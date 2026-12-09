@@ -15,7 +15,8 @@ const server=http.createServer((req,res)=>{
  try{
  const page=await browser.newPage({viewport:{width:393,height:780},isMobile:true,hasTouch:true});
  await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
- await page.getByRole('heading',{name:'Dating',exact:true}).click();
+ await page.locator('#openDate').click();
+ await page.getByRole('button',{name:/^Dating\b/}).click();
  const cdp=await page.context().newCDPSession(page);
  async function drag(selector,dx,dy,commit=true){
   const box=await page.locator(selector).boundingBox();

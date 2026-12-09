@@ -1,12 +1,19 @@
 const DECKS2 = window.DECKS;
 const PARTY_DECKS = window.PARTY_DECKS;
 const PARTY_KEYS = Object.keys(PARTY_DECKS);
-const DECK_KEYS = ["MIX", ...Object.keys(DECKS2), "Party", ...PARTY_KEYS];
+const DECK_KEYS = ["MIX", ...Object.keys(DECKS2), "Party", "PartyEveryone", ...PARTY_KEYS];
 const TINTS2 = window.TINTS;
 const t = (key, values) => I18n.t(key, values);
-const isPartyDeck = key => key === "Party" || Object.hasOwn(PARTY_DECKS, key);
+const isPartyDeck = key => ["Party", "PartyEveryone"].includes(key) || Object.hasOwn(PARTY_DECKS, key);
 const isPartyCard = card => isPartyDeck(card.__deck) || card.id?.startsWith('party-');
 const deckTitle = key => isPartyDeck(key) ? t(key[0].toLowerCase() + key.slice(1) + 'Title') : key || '—';
+const hasWheel = key => key === 'PartyDare' || key === 'PartyDareOnly';
+const playerLimit = 16;
+const nameLimit = 24;
+const wheel = new PartyWheel(document.getElementById('playerWheel'));
+let setupDeck = 'PartyDare';
+let resumeAfterSetup = false;
+let wheelWinner = '';
 
 let cadence = new AdCadence();
 let transitionTimer = null;
@@ -23,12 +30,15 @@ const State = {
   bests: {},
   viewDeckKey: null,
   viewMode: "menu",
-  viewPos: 0
+  viewPos: 0,
+  players: []
 };
 
 const el = {
   menu: document.getElementById("menuScreen"),
+  date: document.getElementById("dateScreen"),
   party: document.getElementById("partyScreen"),
+  setup: document.getElementById("setupScreen"),
   about: document.getElementById("aboutScreen"),
   game: document.getElementById("gameScreen"),
   history: document.getElementById("historyScreen"),
@@ -48,7 +58,14 @@ const el = {
   btnBack: document.getElementById("btnBack"),
   btnMenu: document.getElementById("btnMenu"),
   btnNext: document.getElementById("btnNext"),
-  brandHome: document.getElementById("brandHome")
+  brandHome: document.getElementById("brandHome"),
+  setupHeading: document.getElementById('setupHeading'),
+  names: document.getElementById('playerNames'),
+  playerError: document.getElementById('playerError'),
+  wheelPanel: document.getElementById('wheelPanel'),
+  wheelStatus: document.getElementById('wheelStatus'),
+  spin: document.getElementById('spinWheel'),
+  editPlayers: document.getElementById('editPlayers')
 };
 
 function setDeckTheme(key){
@@ -60,19 +77,19 @@ function showScreen(name){
   if(webBreakActive) return;
   cancelTransition();
   dismissAd();
-  el.menu.classList.toggle("active", name === "menu");
-  el.party.classList.toggle("active", name === "party");
-  el.about.classList.toggle("active", name === "about");
-  el.game.classList.toggle("active", name === "game");
-  el.history.classList.toggle("active", name === "history");
-  el.best.classList.toggle("active", name === "best");
-  if(name === "menu") el.menu.scrollTop = 0;
-  if(name === "party") el.party.scrollTop = 0;
+  for(const screen of ['menu', 'date', 'party', 'setup', 'about', 'game', 'history', 'best']){
+    el[screen].classList.toggle('active', name === screen);
+  }
+  if(name !== 'game'){
+    wheel.cancel();
+    wheelWinner = '';
+  }
+  el[name].scrollTop = 0;
   State.viewMode = name;
   document.body.setAttribute("data-view", name);
 
-  if(name === "menu" || name === "about") setDeckTheme("");
-  if(name === "party") setDeckTheme("Party");
+  if(['menu', 'about', 'date'].includes(name)) setDeckTheme("");
+  if(name === "party" || name === 'setup') setDeckTheme("Party");
 
   updateButtons();
   saveGame();
@@ -91,17 +108,17 @@ function buildMenu(){
       title:t(key.toLowerCase() + 'Title'), sub:t(key.toLowerCase() + 'Subtitle'),
       icon:`assets/${key.toLowerCase()}.png`, action:()=>startGame(key)
     })),
-    { title:t('partyTitle'), sub:t('partySubtitle'), icon:'assets/party.png', action:()=>showScreen('party') },
     { title:t('historyTitle'), sub:t('historySubtitle', {count:hTotal}), icon:'assets/history.png', action:()=>openDeckPicker('history') },
     { title:t('bestTitle'), sub:t('bestSubtitle', {count:bTotal}), icon:'assets/best.png', action:()=>openDeckPicker('best') }
   ];
   el.menuGrid.innerHTML = "";
   items.forEach(it=>{
-    const c=document.createElement("div");
+    const c=document.createElement("button");
+    c.type = 'button';
     c.className="choice" + (it.big ? " big" : "");
     c.innerHTML = `
       <img class="choiceIcon" src="${it.icon}" alt="" aria-hidden="true">
-      <div class="choiceText"><h3>${it.title}</h3><p>${it.sub}</p></div>
+      <span class="choiceText"><strong>${it.title}</strong><small>${it.sub}</small></span>
     `;
     c.addEventListener("click", it.action);
     el.menuGrid.appendChild(c);
@@ -119,6 +136,10 @@ function openDeckPicker(mode){
 }
 
 function updateButtons(){
+  const awaitingPlayer = needsPlayer();
+  el.wheelPanel.hidden = !awaitingPlayer || adActive || webBreakActive;
+  el.spin.disabled = wheel.spinning || adActive || webBreakActive;
+  el.editPlayers.disabled = wheel.spinning || adActive || webBreakActive;
   if(webBreakActive){ el.btnBack.disabled = true; el.btnNext.disabled = true; return; }
   if(transitionTimer !== null || adActive || webBreakActive){
     el.btnBack.disabled = true;
@@ -136,8 +157,8 @@ function updateButtons(){
     el.btnBack.disabled = !(list.length && State.viewPos > 0);
     el.btnNext.disabled = !(list.length && State.viewPos < list.length - 1);
   } else if(State.viewMode === "game"){
-    el.btnBack.disabled = (State.index <= 0);
-    el.btnNext.disabled = (State.index >= State.cards.length);
+    el.btnBack.disabled = State.index <= 0 || wheel.spinning;
+    el.btnNext.disabled = State.index >= State.cards.length || awaitingPlayer;
   } else {
     el.btnBack.disabled = false;
     el.btnNext.disabled = false;
@@ -190,11 +211,77 @@ function renderStack(){
   el.deck.innerHTML = "";
   const top  = State.cards[State.index];
   const next = State.cards[State.index + 1];
-  if(next) el.deck.appendChild(makeCard(next, true, "game"));
-  if(top)  el.deck.appendChild(makeCard(top, false, "game"));
+  if(needsPlayer()){
+    wheel.draw(State.players);
+    refreshWheelStatus();
+  } else {
+    if(next && (!hasWheel(State.deckKey) || next.player)) el.deck.appendChild(makeCard(next, true, "game"));
+    if(top) el.deck.appendChild(makeCard(top, false, "game"));
+  }
   if(!top) leaveGame();
   updateButtons();
 }
+
+function needsPlayer(){
+  const card = State.cards[State.index];
+  return State.viewMode === 'game' && hasWheel(State.deckKey) && Boolean(card && !card.player);
+}
+
+function refreshWheelStatus(){
+  el.wheelStatus.classList.toggle('winner', Boolean(wheelWinner));
+  el.wheelStatus.textContent = wheelWinner || t(wheel.spinning ? 'wheelSpinning' : 'wheelReady');
+}
+
+function openPlayerSetup(deckKey, resume = false){
+  setupDeck = deckKey;
+  resumeAfterSetup = resume;
+  el.setupHeading.textContent = deckTitle(deckKey);
+  el.names.value = State.players.join('\n');
+  el.playerError.textContent = '';
+  showScreen('setup');
+}
+
+function validPlayers(names){
+  return Array.isArray(names) && names.length >= 2 && names.length <= playerLimit &&
+    names.every(name => typeof name === 'string' && name.trim() && Array.from(name).length <= nameLimit) &&
+    new Set(names.map(name => name.normalize('NFC').toLowerCase())).size === names.length;
+}
+
+document.getElementById('playerForm').addEventListener('submit', event=>{
+  event.preventDefault();
+  const players = el.names.value.split(/\r?\n/).map(name=>name.trim()).filter(Boolean);
+  if(!validPlayers(players)){
+    el.playerError.textContent = t('playerInvalid');
+    el.names.focus();
+    return;
+  }
+  State.players = players;
+  if(!resumeAfterSetup){ startGame(setupDeck); return; }
+  setDeckTheme(State.deckKey);
+  showScreen('game');
+  renderStack();
+  updateProgress();
+});
+el.names.addEventListener('input', ()=>{ el.playerError.textContent = ''; });
+el.editPlayers.addEventListener('click', ()=>openPlayerSetup(State.deckKey, true));
+el.spin.addEventListener('click', ()=>{
+  if(!needsPlayer() || adActive || webBreakActive || wheel.spinning) return;
+  const card = State.cards[State.index];
+  wheel.spin((player, reveal)=>{
+    if(reveal){
+      card.player = player;
+      wheelWinner = '';
+      renderStack();
+      el.deck.querySelector('.swipeCard:last-child .title').focus();
+      saveGame();
+    } else {
+      wheelWinner = player;
+      refreshWheelStatus();
+    }
+  });
+  refreshWheelStatus();
+  updateButtons();
+});
 
 function applyCardTint(innerEl, card){
   if(document.body.getAttribute("data-deck") !== "MIX") return;
@@ -242,6 +329,12 @@ function makeCard(card, isBehind, mode){
   const title = inner.querySelector('.title');
   title.textContent = card.choice ? t(card.choice === 'dare' ? 'dareChoice' : 'truthChoice') : content.title;
   inner.querySelector('.desc').textContent = choosing ? '' : card.choice === 'dare' ? content.dare : content.desc;
+  if(card.player || card.__deck === 'PartyTruth'){
+    const turn = document.createElement('div');
+    turn.className = 'cardPlayer';
+    turn.textContent = card.player || t('allAnswer');
+    title.before(turn);
+  }
   if(choosing && !isBehind){
     const choices = document.createElement('div');
     choices.className = 'cardChoices';
@@ -360,7 +453,7 @@ function markBestAndNext(cardEl){
 }
 
 function completeCard(cardEl, best){
-  if(transitionTimer !== null || adActive || webBreakActive || State.viewMode !== 'game' || State.index >= State.cards.length) return;
+  if(transitionTimer !== null || adActive || webBreakActive || State.viewMode !== 'game' || State.index >= State.cards.length || needsPlayer()) return;
   promoteNextCard(cardEl);
   animateOut(cardEl, best ? 0 : 520, best ? -620 : -40, best ? 0 : 18);
   transitionTimer = setTimeout(()=>{
@@ -387,7 +480,7 @@ function promoteNextCard(cardEl){
 }
 
 function prevCard(){
-  if(transitionTimer !== null || adActive || webBreakActive) return;
+  if(transitionTimer !== null || adActive || webBreakActive || wheel.spinning) return;
   if(State.index <= 0){ renderStack(); return; }
   undoHistoryForIndex(State.index - 1);
   State.index--;
@@ -576,15 +669,25 @@ function viewStep(dir){
 
 el.brandHome.addEventListener("click", ()=>{ showScreen("menu"); buildMenu(); });
 el.aboutBtn.addEventListener("click", ()=>{ showScreen("about"); });
+document.getElementById('openDate').addEventListener('click', ()=>{ buildMenu(); showScreen('date'); });
+document.getElementById('openParty').addEventListener('click', ()=>showScreen('party'));
 
 function leaveGame(){
-  showScreen(State.viewMode === "game" && isPartyDeck(State.deckKey) ? "party" : "menu");
+  const parent = {
+    game: isPartyDeck(State.deckKey) ? 'party' : 'date',
+    history:'date', best:'date', setup:'party'
+  };
+  showScreen(parent[State.viewMode] || 'menu');
   buildMenu();
 }
 
 el.btnMenu.addEventListener("click", leaveGame);
 document.querySelectorAll('#partyGrid button').forEach(button =>
-  button.addEventListener('click', ()=>startGame(button.dataset.deck)));
+  button.addEventListener('click', ()=>{
+    const key = button.dataset.deck;
+    if(hasWheel(key)) openPlayerSetup(key);
+    else startGame(key);
+  }));
 
 el.btnNext.addEventListener("click", ()=>{
   if(adActive){ dismissAd(); updateButtons(); return; }
@@ -648,10 +751,16 @@ function restoreGame(){
       || s.index < 0 || s.index > s.cards.length || !validMap(s.histories) || !validMap(s.bests)
       || (s.deckKey !== null && !DECK_KEYS.includes(s.deckKey))) return;
     Object.assign(State, {deckKey:s.deckKey, cards:s.cards, index:s.index, histories:s.histories, bests:s.bests});
-    if(s.viewMode === 'party') State.viewMode = 'party';
+    if(validPlayers(s.players)) State.players = s.players;
+    if(['party', 'date'].includes(s.viewMode)) State.viewMode = s.viewMode;
     State.cards.forEach(I18n.migrate);
     for(const store of [State.histories, State.bests]) {
-      Object.values(store).flat().forEach(entry => I18n.migrate(entry.card));
+      for(const key of Object.keys(store)){
+        store[key] = store[key].filter(entry=>{
+          I18n.migrate(entry.card);
+          return !window.isHandRaise(entry.card) && !window.isHandRaise(I18n.cardText(entry.card));
+        });
+      }
     }
     cadence = new AdCadence(saved.cadence);
     if(State.deckKey === 'MIX') removePartyFromSavedMix();
@@ -726,15 +835,24 @@ restoreGame();
 I18n.apply();
 refreshLanguageLabels();
 buildMenu();
-if(State.viewMode === 'party'){
+if(['Party', 'PartyEveryone'].includes(State.deckKey)){
+  State.cards = [];
+  State.index = 0;
+  State.deckKey = null;
+  showScreen('party');
+} else if(State.viewMode === 'party'){
   showScreen('party');
 } else if(State.cards.length && State.index < State.cards.length){
-  setDeckTheme(State.deckKey);
-  showScreen('game');
-  renderStack();
-  updateProgress();
+  if(hasWheel(State.deckKey) && !State.players.length){
+    openPlayerSetup(State.deckKey, true);
+  } else {
+    setDeckTheme(State.deckKey);
+    showScreen('game');
+    renderStack();
+    updateProgress();
+  }
 } else {
-  showScreen('menu');
+  showScreen(State.viewMode === 'date' ? 'date' : 'menu');
 }
 
 // Re-render translated text without changing shuffled cards, position or ad cadence.
@@ -747,6 +865,10 @@ document.getElementById('languageToggle').addEventListener('click', () => {
   cancelTransition();
   I18n.setLanguage(I18n.language === 'et' ? 'en' : 'et');
   refreshLanguageLabels();
+  if(State.viewMode === 'setup'){
+    el.setupHeading.textContent = deckTitle(setupDeck);
+    if(el.playerError.textContent) el.playerError.textContent = t('playerInvalid');
+  }
   buildMenu();
   if(State.viewMode === 'game') { renderStack(); updateProgress(); }
   if(State.viewMode === 'history' || State.viewMode === 'best') { renderViewCard(); updateViewPos(); }

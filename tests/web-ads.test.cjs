@@ -42,12 +42,13 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await page.screenshot({path:path.join(root,'test-results/side-ad-desktop.png')});
- await page.getByRole('heading',{name:'Dating',exact:true}).click();
+ await page.locator('#openDate').click();
+ await page.getByRole('button',{name:/^Dating\b/}).click();
  assert(await page.locator('#webAd').isVisible(),'desktop rail stays outside gameplay');
  await page.locator('#btnMenu').click();
  await ad.evaluate(n=>n.dataset.adStatus='unfilled');
  await page.waitForFunction(()=>document.querySelector('#webAd').hidden);
- await page.locator('#aboutBtn').click();await page.locator('#webPrivacyOptions').click();
+ await page.locator('#brandHome').click();await page.locator('#aboutBtn').click();await page.locator('#webPrivacyOptions').click();
  await page.evaluate(()=>googlefc.callbackQueue.forEach(o=>o.CONSENT_API_READY?.()));
  assert(await page.evaluate(()=>revoked));assert.equal(await page.locator('#webAd ins').count(),0);
  await consent(page);await page.locator('#btnMenu').click();assert.equal(await page.evaluate(()=>adRequests),1);
@@ -57,7 +58,8 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
  assert.equal(await mobile.page.evaluate(()=>adRequests),0,'mobile has no banner or side ad');
  assert(await mobile.page.locator('#webAd').isHidden());
  await mobile.page.evaluate(()=>gameConfig.onReady());
- await mobile.page.getByRole('heading',{name:'Dating',exact:true}).click();
+ await mobile.page.locator('#openDate').click();
+ await mobile.page.getByRole('button',{name:/^Dating\b/}).click();
  await mobile.page.evaluate(()=>showAdCard());
  assert.equal(await mobile.page.evaluate(()=>breaks.length),1);
  await mobile.page.evaluate(()=>breaks[0].adBreakDone({breakStatus:'noAdPreloaded'}));
@@ -75,7 +77,7 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
  for(const options of [{native:true},{block:true}]){
   const p=await setup(options);assert.equal(p.loads(),options.native?0:1);
   assert(await p.page.locator('#webAd').isHidden());
-  await p.page.getByRole('heading',{name:'Dating',exact:true}).click();assert(await p.page.locator('#gameScreen').isVisible());await p.page.close();
+  await p.page.locator('#openDate').click();await p.page.getByRole('button',{name:/^Dating\b/}).click();assert(await p.page.locator('#gameScreen').isVisible());await p.page.close();
  }
  console.log('PASS: one bounded right rail, no menu scroll added, 4 desktop widths, pending/no-fill/blocked collapse, consent gating, no refresh, mobile game ads/no banner, no-fill and pause/resume, Android isolation. Google is mocked; no live ad traffic.');
  }finally{await browser.close();}

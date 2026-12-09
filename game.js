@@ -33,7 +33,8 @@ const State = {
   viewMode: "menu",
   viewPos: 0,
   players: [],
-  draftPlayers: []
+  draftPlayers: [],
+  noRepeat: false
 };
 
 const el = {
@@ -204,9 +205,28 @@ function renderStack(){
   } else {
     if(next && (!hasWheel(State.deckKey) || next.player)) el.deck.appendChild(makeCard(next, true, "game"));
     if(top) el.deck.appendChild(makeCard(top, false, "game"));
+    fitCards(el.deck);
   }
   if(!top) leaveGame();
   updateButtons();
+}
+
+// Shrink card text until it fits, so long cards are never cut off.
+function fitCards(host){
+  for(const inner of host.querySelectorAll('.inner')){
+    const parts = [...inner.querySelectorAll('.desc,.title,.cardPlayer')];
+    parts.forEach(node=>node.style.fontSize = '');
+    if(!inner.clientHeight) continue;
+    for(let i = 0; i < 40 && inner.scrollHeight > inner.clientHeight + 1; i++){
+      let changed = false;
+      for(const node of parts){
+        const size = parseFloat(getComputedStyle(node).fontSize);
+        const floor = node.classList.contains('desc') ? 16 : 14;
+        if(size > floor){ node.style.fontSize = Math.max(floor, size * .94) + 'px'; changed = true; }
+      }
+      if(!changed) break;
+    }
+  }
 }
 
 function needsPlayer(){
@@ -244,7 +264,7 @@ function renderPlayerList(){
   draftPlayers.forEach((name, index)=>{
     const item = document.createElement('li');
     item.className = 'playerChip';
-    item.style.setProperty('--hue', String((index * 47 + 320) % 360));
+    item.style.setProperty('--hue', String(315 + (index * 11) % 40));
     const number = document.createElement('span');
     number.className = 'playerNum';
     number.textContent = String(index + 1);
@@ -314,6 +334,7 @@ el.editPlayers.addEventListener('click', ()=>openPlayerSetup(State.deckKey, true
 el.spin.addEventListener('click', ()=>{
   if(!needsPlayer() || adActive || webBreakActive || wheel.spinning) return;
   const card = State.cards[State.index];
+  const previous = State.noRepeat ? State.cards[State.index - 1]?.player : null;
   wheel.spin((player, reveal)=>{
     if(reveal){
       card.player = player;
@@ -325,10 +346,13 @@ el.spin.addEventListener('click', ()=>{
       wheelWinner = player;
       refreshWheelStatus();
     }
-  });
+  }, previous);
   refreshWheelStatus();
   updateButtons();
 });
+const noRepeat = document.getElementById('noRepeat');
+noRepeat.checked = Boolean(State.noRepeat);
+noRepeat.addEventListener('change', ()=>{ State.noRepeat = noRepeat.checked; saveGame(); });
 
 function applyCardTint(innerEl, card){
   if(document.body.getAttribute("data-deck") !== "MIX") return;
@@ -420,7 +444,7 @@ function makeCard(card, isBehind, mode){
     starBtn.className = "starBtn";
     starBtn.type = "button";
     starBtn.setAttribute("aria-label", t("favourite"));
-    starBtn.innerHTML = "<span>⭐</span>";
+    starBtn.innerHTML = "<span>★</span>";
     starBtn.addEventListener("click", ()=>{
       const top = el.deck.querySelector(".swipeCard:last-child");
       if(top === wrap) markBestAndNext(wrap);
@@ -698,6 +722,7 @@ function renderViewCard(){
 
   const c = makeCard(item.card, false, "view");
   host.appendChild(c);
+  fitCards(host);
   updateButtons();
 }
 
@@ -810,6 +835,7 @@ function restoreGame(){
     if(Array.isArray(s.draftPlayers) && s.draftPlayers.length <= playerLimit
       && s.draftPlayers.every(name=>typeof name === 'string' && name.trim() && Array.from(name).length <= nameLimit))
       State.draftPlayers = s.draftPlayers;
+    State.noRepeat = s.noRepeat === true;
     if(['party', 'date'].includes(s.viewMode)) State.viewMode = s.viewMode;
     State.cards.forEach(I18n.migrate);
     for(const store of [State.histories, State.bests]) {
@@ -883,6 +909,7 @@ window.setPrivacyOptionsRequired = required => {
 };
 document.getElementById('privacyOptions').addEventListener('click', ()=>window.AndroidApp?.privacyOptions());
 new ResizeObserver(()=>{
+  fitCards(el.deck);
   if(adActive){
     const r = el.deck.getBoundingClientRect();
     window.AndroidApp.resizeAd(r.x, r.y, r.width, r.height);
@@ -890,6 +917,7 @@ new ResizeObserver(()=>{
 }).observe(el.deck);
 document.addEventListener('visibilitychange', saveGame);
 restoreGame();
+noRepeat.checked = State.noRepeat;
 I18n.apply();
 refreshLanguageLabels();
 buildMenu();

@@ -60,6 +60,7 @@ window.JUTUMASIN_LOCALES.en = {
     "playerFull": "You can’t add more than 16 players.",
     "turnLabel": "It’s your turn",
     "startParty": "Start game",
+    "noRepeat": "Never pick the same player twice in a row",
     "spinWheel": "Spin the wheel",
     "editPlayers": "Edit players",
     "wheelReady": "Who’s up next?",

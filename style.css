@@ -208,7 +208,7 @@ body[data-view="menu"] #menuScreen.active{
 }
 .modeArt img{width:77%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 8px #17052280)}
 .modeName{font-size:clamp(29px,9vw,54px);line-height:.96;font-weight:900;letter-spacing:-.055em}
-.modeHint{font-size:clamp(11px,3vw,14px);line-height:1.35;color:#fffdf1}
+.modeHint{font-size:clamp(11px,3vw,14px);line-height:1.35;color:#ffe9f5}
 .partyGrid{grid-template-columns:1fr}
 .partyGrid .choice{
   grid-template-columns:52px minmax(0,1fr);min-height:84px;text-align:left;font:inherit;color:var(--text);
@@ -235,7 +235,7 @@ body[data-view="menu"] #menuScreen.active{
 #playerError:empty{display:none}
 .partyAction{
   min-height:46px;padding:10px 24px;border:1px solid #ecd8ff;border-radius:999px;
-  color:#240c35;background:linear-gradient(115deg,#fbd0ec,#c7a6ff);font:800 16px system-ui;cursor:pointer;
+  color:#240c35;background:linear-gradient(115deg,#fbd0ec,#c7a6ff);font:800 16px var(--font);cursor:pointer;
   box-shadow:0 6px 22px #bd75ff4a;
 }
 .partyAction:disabled,.wheelEdit:disabled{opacity:.55;cursor:default}
@@ -441,10 +441,10 @@ body:is([data-view="date"],[data-view="party"],[data-view="setup"]) :is(#btnBack
 }
 .wheelPointer{
   position:absolute;left:50%;top:-13px;translate:-50% 0;width:29px;height:32px;
-  background:#fff0cf;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 4px #210c39);
+  background:#ff9fd2;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 4px #210c39);
 }
 #wheelStatus{margin:3px 0 0;font-weight:600;text-align:center;color:#eacbf7;overflow-wrap:anywhere}
-#wheelStatus.winner{font-size:clamp(18px,5vw,30px);color:#fff3ce;animation:winner-pop 300ms ease-out}
+#wheelStatus.winner{font-size:clamp(18px,5vw,30px);color:#ffd1ea;animation:winner-pop 300ms ease-out}
 @keyframes winner-pop{from{scale:.8;opacity:.5}to{scale:1;opacity:1}}
 .wheelEdit{padding:5px 10px;background:none;border:0;color:#e5c7f7;font:inherit;text-decoration:underline;cursor:pointer}
 .cardPlayer{
@@ -586,7 +586,7 @@ button.ctrl{min-width:0;flex:1;padding:12px 8px}
 .playerAdd input:focus{ border-color:#ffb3df; box-shadow:0 0 0 4px #ff4da633; }
 .addPlayer{
   flex:0 0 68px; height:68px; border-radius:20px; border:0; cursor:pointer;
-  font:900 40px/1 system-ui; color:#240c35; background:linear-gradient(135deg,#ffd0ec,#c7a6ff);
+  font:900 40px/1 var(--font); color:#240c35; background:linear-gradient(135deg,#ffd0ec,#c7a6ff);
   box-shadow:0 6px 20px #bd75ff55;
 }
 .addPlayer:active{ transform:translateY(1px); }
@@ -606,13 +606,13 @@ button.ctrl{min-width:0;flex:1;padding:12px 8px}
 .playerName{ flex:1; min-width:0; font-size:clamp(20px,5.4vw,25px); font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .removePlayer{
   flex:0 0 46px; height:46px; border-radius:14px; border:0; cursor:pointer;
-  background:#0003; color:#fff; font:700 28px/1 system-ui;
+  background:#0003; color:#fff; font:700 28px/1 var(--font);
 }
 .removePlayer:hover{ background:#0006; }
 .playerForm #playerError{ font-size:18px; font-weight:700; }
 
 /* Buttons */
-.partyAction{ min-height:68px; padding:14px 34px; font:900 clamp(20px,5.6vw,26px) system-ui; }
+.partyAction{ min-height:68px; padding:14px 34px; font:900 clamp(20px,5.6vw,26px) var(--font); }
 .controls{ gap:12px; padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px)); }
 button.ctrl{ min-height:64px; font-size:clamp(17px,4.6vw,22px); padding:12px 10px; }
 .cardChoices{ width:min(440px,100%); gap:14px; }
@@ -627,10 +627,10 @@ button.ctrl{ min-height:64px; font-size:clamp(17px,4.6vw,22px); padding:12px 10p
 .cardTurn{ display:flex; flex-direction:column; align-items:center; gap:6px; max-width:100%; }
 .cardTurnLabel{ font-size:clamp(14px,3.8vw,18px); font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:#e6c8ff; }
 .cardPlayer{
-  padding:8px 26px; border-radius:999px; border:2px solid #ffd36b;
+  padding:8px 26px; border-radius:999px; border:2px solid #ffa6d6;
   background:linear-gradient(135deg,#7a2bb5cc,#c0277fcc); color:#fff;
   font-size:clamp(34px,10vw,62px); font-weight:950; line-height:1.1; letter-spacing:-.02em;
-  box-shadow:0 8px 30px #ff4da655,0 0 0 6px #ffd36b22; max-width:100%; overflow-wrap:anywhere;
+  box-shadow:0 8px 30px #ff4da655,0 0 0 6px #ff4da622; max-width:100%; overflow-wrap:anywhere;
 }
 
 /* Wheel: clipped disc, no overflow, big status */
@@ -643,16 +643,16 @@ button.ctrl{ min-height:64px; font-size:clamp(17px,4.6vw,22px); padding:12px 10p
 .wheelDisc{ position:absolute; inset:0; border-radius:50%; overflow:hidden; contain:paint; }
 .wheelFrame canvas{ will-change:transform; }
 .wheelFrame.landed{ animation:wheel-glow 700ms ease-in-out infinite alternate; }
-@keyframes wheel-glow{ from{ box-shadow:0 0 40px #ffd36b88,0 18px 50px #0a0317 } to{ box-shadow:0 0 90px #ffd36bee,0 18px 50px #0a0317 } }
-.wheelHub{ width:17%; border:4px solid #ffe7a6; background:radial-gradient(circle at 35% 30%,#7d4cc4,#2a1245); font-size:clamp(20px,6vw,40px); z-index:2; }
+@keyframes wheel-glow{ from{ box-shadow:0 0 40px #ff4da688,0 18px 50px #0a0317 } to{ box-shadow:0 0 90px #ff4da6ee,0 18px 50px #0a0317 } }
+.wheelHub{ width:17%; border:4px solid #ffb3df; background:radial-gradient(circle at 35% 30%,#7d4cc4,#2a1245); font-size:clamp(20px,6vw,40px); z-index:2; }
 .wheelPointer{
   top:-24px; width:clamp(34px,8vw,52px); height:clamp(40px,9.5vw,60px); z-index:3;
-  background:linear-gradient(#fff7d8,#ffc23d); transform-origin:50% 15%;
+  background:linear-gradient(#ffffff,#ff7fc2); transform-origin:50% 15%;
 }
 .wheelPointer.tick{ animation:pointer-tick 140ms ease-out; }
 @keyframes pointer-tick{ 0%{ rotate:0deg } 35%{ rotate:-14deg } 100%{ rotate:0deg } }
 #wheelStatus{ font-size:clamp(22px,6vw,32px); font-weight:800; min-height:1.3em; }
-#wheelStatus.winner{ font-size:clamp(40px,12vw,76px); font-weight:950; color:#ffe7a6; text-shadow:0 0 24px #ff4da6aa; }
+#wheelStatus.winner{ font-size:clamp(40px,12vw,76px); font-weight:950; color:#ffd1ea; text-shadow:0 0 24px #ff4da6aa; }
 .wheelEdit{ font-size:clamp(17px,4.6vw,21px); padding:10px 16px; }
 #spinWheel{ min-width:min(100%,340px); }
 
@@ -682,9 +682,135 @@ body[data-deck="Party"] #gameScreen .row{ display:none; }
 body[data-deck="Party"] .inner{ gap:clamp(12px,3dvh,24px); }
 body[data-deck="Party"] .cardTurnLabel{ font-size:clamp(13px,3.4vw,16px); }
 body[data-deck="Party"] .cardPlayer{ font-size:clamp(22px,6vw,34px); padding:6px 20px; border-width:2px; }
-body[data-deck="Party"] .title{ font-size:clamp(22px,6vw,32px); color:#ffd36b; letter-spacing:.02em; }
+body[data-deck="Party"] .title{ font-size:clamp(22px,6vw,32px); color:#ff9fd2; letter-spacing:.02em; }
 body[data-deck="Party"] .desc{ font-size:clamp(30px,8.6vw,52px); line-height:1.18; }
 @media (max-height:500px){
   body[data-deck="Party"] .desc{ font-size:26px; }
   body[data-deck="Party"] .cardPlayer{ font-size:20px; }
 }
+
+/* Menu pages always fit the screen: rows shrink instead of scrolling, and no scrollbars are drawn. */
+.screen,.menuPage,#menuScreen,.wheelPanel,.inner,#aboutScreen .aboutCard{ scrollbar-width:none; }
+.screen::-webkit-scrollbar,.menuPage::-webkit-scrollbar,.wheelPanel::-webkit-scrollbar,.inner::-webkit-scrollbar,.aboutCard::-webkit-scrollbar{ display:none; }
+#dateScreen,#partyScreen{ overflow:hidden; }
+#menuGrid,.partyGrid{ min-height:0; grid-auto-rows:minmax(0,1fr); }
+#menuGrid .choice,.partyGrid .choice{ overflow:hidden; padding:clamp(10px,2dvh,18px) 22px; }
+#menuGrid .choiceIcon,.choice.big .choiceIcon,.partyModeIcon{ width:min(clamp(60px,16vw,88px),9dvh); height:min(clamp(60px,16vw,88px),9dvh); }
+#menuGrid .choice,.partyGrid .choice,#menuGrid .choice.big{ grid-template-columns:min(clamp(60px,16vw,88px),9dvh) minmax(0,1fr); }
+#menuGrid .choice strong,#menuGrid .choice.big strong,.partyGrid strong{ font-size:min(clamp(26px,7.4vw,40px),5.2dvh); }
+#menuGrid .choice small,.partyGrid small{ font-size:min(clamp(16px,4.3vw,21px),3dvh); }
+.screenHeading{ font-size:min(clamp(36px,10vw,60px),7dvh); }
+.starBtn{ color:#ff7fc2; font-size:30px; border-color:#ff4da688; }
+button.ctrl{ white-space:nowrap; font-size:clamp(15px,4.2vw,22px); }
+@media (max-height:700px){
+  .wheelPanel{ gap:10px; padding-top:18px; }
+  .wheelFrame{ width:min(100%,600px,max(140px,calc(100dvh - 390px))); }
+  #wheelStatus.winner{ font-size:clamp(32px,9vw,56px); }
+}
+
+/* Wheel can't be selected, highlighted or dragged */
+.wheelPanel,.wheelFrame,.wheelFrame *{ user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+.wheelFrame{ pointer-events:none; }
+.wheelFrame canvas{ -webkit-user-drag:none; }
+
+/* "No repeat" toggle on top of the wheel */
+.noRepeat{
+  display:flex; align-items:center; gap:12px; cursor:pointer; max-width:100%;
+  padding:10px 16px; border-radius:16px; background:#ffffff0d; border:1px solid #ff4da633;
+  font-size:clamp(15px,4.2vw,19px); font-weight:700; color:#f4dafd; line-height:1.25;
+}
+.noRepeat input{ position:absolute; opacity:0; width:1px; height:1px; }
+.noRepeatBox{
+  flex:0 0 30px; height:30px; border-radius:9px; border:2px solid #ff9fd2; background:#140b22;
+  display:grid; place-items:center; transition:background 120ms;
+}
+.noRepeat input:checked + .noRepeatBox{ background:linear-gradient(135deg,#ff4da6,#b07cff); border-color:#ffb3df; }
+.noRepeat input:checked + .noRepeatBox::after{ content:"✓"; color:#fff; font:900 20px/1 var(--font); }
+.noRepeat input:focus-visible + .noRepeatBox{ outline:3px solid #fff; outline-offset:2px; }
+
+/* Kohting: "Alusta SIIT" twice as tall as the other three */
+#menuGrid{ grid-template-rows:2fr 1fr 1fr 1fr; grid-auto-rows:minmax(0,1fr); }
+#menuGrid .choice.big{ grid-template-columns:min(clamp(84px,24vw,140px),15dvh) minmax(0,1fr); }
+#menuGrid .choice.big .choiceIcon{ width:min(clamp(84px,24vw,140px),15dvh); height:min(clamp(84px,24vw,140px),15dvh); }
+#menuGrid .choice.big strong{ font-size:min(clamp(34px,10vw,58px),7dvh); }
+#menuGrid .choice.big small{ font-size:min(clamp(17px,4.6vw,23px),3.2dvh); }
+#menuGrid .choice:not(.big) strong{ font-size:min(clamp(22px,6.2vw,32px),4.2dvh); margin-bottom:2px; }
+#menuGrid .choice:not(.big) small{ font-size:min(clamp(14px,3.8vw,18px),2.6dvh); }
+#menuGrid .choice:not(.big){ grid-template-columns:min(clamp(48px,13vw,68px),7dvh) minmax(0,1fr); }
+#menuGrid .choice:not(.big) .choiceIcon{ width:min(clamp(48px,13vw,68px),7dvh); height:min(clamp(48px,13vw,68px),7dvh); }
+@media (max-height:500px){ #menuGrid{ grid-template-rows:none; } }
+
+/* One font everywhere: buttons, inputs and party screens match the Date game. */
+:root{ --font:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; }
+button,input,select,textarea{ font-family:var(--font); }
+
+/* ===== Party uses the same pink/black aesthetic as Date (no purple/blue) ===== */
+body[data-deck="Party"]{ --deckA: rgba(255,77,166,.12); --deckB: rgba(255,31,143,.09); }
+.partyTile{ --tile-base:#3a0f2a; --tile-light:#d23c86; --tile-border:#ef86bd; }
+.partyGrid .choice,
+.partyGrid .choice:nth-child(2),
+.partyGrid .choice:nth-child(3){
+  background:linear-gradient(180deg, rgba(255,77,166,.10), rgba(0,0,0,.26));
+  border-color:rgba(255,77,166,.22);
+}
+.partyGrid .choice:hover{ border-color:rgba(255,255,255,.28); }
+.partyModeIcon{ background:rgba(255,77,166,.16); color:#ff9fd2; }
+.partyGrid small{ color:var(--muted); }
+
+.playerForm{ background:linear-gradient(180deg, rgba(255,77,166,.10), rgba(0,0,0,.30)); border-color:rgba(255,77,166,.28); }
+.playerForm p,.playerCount{ color:var(--muted); }
+.playerForm #playerError{ color:#ffb1d5; }
+.playerAdd input{ background:#12000f; border-color:rgba(255,77,166,.45); }
+.playerAdd input::placeholder{ color:#b67f9f; }
+.playerChip{ background:hsl(var(--hue) 60% 22% / .9); border-color:hsl(var(--hue) 85% 70% / .45); }
+.playerNum{ background:hsl(var(--hue) 90% 72%); color:#2a0019; }
+
+.partyAction,.addPlayer{ background:linear-gradient(115deg,#ffd0ec,#ff7fc2); color:#2a0019; border-color:#ffd0ec; box-shadow:0 6px 22px rgba(255,77,166,.35); }
+.wheelEdit{ color:var(--muted); }
+#wheelStatus{ color:#ffd1ea; }
+.wheelHub{ background:radial-gradient(circle at 35% 30%,#ff4da6,#5e0a35); }
+.cardTurnLabel{ color:var(--muted); }
+.cardPlayer{ background:linear-gradient(135deg,#ff4da6cc,#9c1460cc); }
+.noRepeat{ color:var(--text); }
+.noRepeat input:checked + .noRepeatBox{ background:linear-gradient(135deg,#ff4da6,#ff1f8f); }
+.noRepeatBox{ background:#12000f; }
+
+/* ===== Calmer tones: same dark, translucent pink as the Date cards ===== */
+.partyTile{ --tile-base:#41142d; --tile-light:#b83773; --tile-border:#dd79ac; }
+.partyAction,.addPlayer{
+  background:linear-gradient(180deg, rgba(255,77,166,.34), rgba(120,20,70,.45));
+  color:var(--text); border:1px solid rgba(255,77,166,.45); box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.partyAction:hover,.addPlayer:hover{ border-color:rgba(255,255,255,.35); }
+.cardPlayer{
+  background:rgba(255,77,166,.16); border:1px solid rgba(255,77,166,.45);
+  box-shadow:0 8px 26px rgba(0,0,0,.35); color:var(--text);
+}
+.playerChip{ background:rgba(255,77,166,.08); border-color:rgba(255,77,166,.25); }
+.playerNum{ background:rgba(255,77,166,.28); color:var(--text); }
+.noRepeat{ background:rgba(0,0,0,.22); border-color:rgba(255,77,166,.22); }
+.noRepeatBox{ border-color:rgba(255,77,166,.55); }
+.noRepeat input:checked + .noRepeatBox{ background:rgba(255,77,166,.55); border-color:rgba(255,77,166,.8); }
+.wheelFrame{ box-shadow:0 0 30px rgba(255,77,166,.22),0 18px 50px #0a0317; }
+@keyframes wheel-glow{ from{ box-shadow:0 0 26px rgba(255,77,166,.3),0 18px 50px #0a0317 } to{ box-shadow:0 0 50px rgba(255,77,166,.55),0 18px 50px #0a0317 } }
+.wheelHub{ background:#1b0018; border:3px solid rgba(255,77,166,.6); color:#ffd1ea; }
+.wheelPointer{ background:linear-gradient(#ffe9f5,#d9a9c6); }
+#wheelStatus.winner{ color:var(--text); text-shadow:0 0 18px rgba(255,77,166,.45); }
+body[data-deck="Party"] .title{ color:var(--muted); }
+.starBtn{ color:#ff9fd2; }
+/* Party card and wheel also scale with screen height so nothing is cut off. */
+body[data-deck="Party"] .desc{ font-size:min(clamp(30px,8.6vw,52px),5.2dvh); }
+body[data-deck="Party"] .cardPlayer{ font-size:min(clamp(22px,6vw,34px),4.2dvh); }
+body[data-deck="Party"] .title{ font-size:min(clamp(22px,6vw,32px),3.6dvh); }
+@media (max-height:700px){
+  .wheelFrame{ width:min(100%,600px,max(130px,calc(100dvh - 440px))); }
+  .noRepeat{ padding:6px 12px; font-size:15px; }
+  .noRepeatBox{ flex-basis:24px; height:24px; }
+  .wheelPanel{ gap:8px; padding-top:20px; }
+  .wheelPanel .partyAction{ min-height:50px; }
+}
+/* Wheel takes exactly the space left in its panel (no overflow at any height). */
+.wheelPanel{ container-type:size; }
+.wheelFrame{ width:max(120px,min(100cqw - 16px, 100cqh - 330px, 600px)) !important; }
+@media (max-height:700px){ .wheelFrame{ width:max(110px,min(100cqw - 16px, 100cqh - 270px, 600px)) !important; } }
+@media (max-height:500px){ .wheelFrame{ width:max(100px,min(50cqw, 100cqh - 40px)) !important; } }

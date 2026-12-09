@@ -60,6 +60,7 @@ window.JUTUMASIN_LOCALES.et = {
     "playerFull": "Rohkem kui 16 mängijat ei saa lisada.",
     "turnLabel": "Kord on käes",
     "startParty": "Alusta mängu",
+    "noRepeat": "Ära vali sama mängijat kaks korda järjest",
     "spinWheel": "Keeruta ratast",
     "editPlayers": "Muuda mängijaid",
     "wheelReady": "Kes on järgmine?",

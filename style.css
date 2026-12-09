@@ -181,12 +181,12 @@ body[data-view="menu"] #menuScreen.active{
 .menuPage{overflow-y:auto;overscroll-behavior:contain}
 .screenHeading{margin:6px 0 4px;font-size:clamp(30px,8vw,52px);line-height:1;letter-spacing:-.055em}
 .modeGrid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
   margin:auto 0;align-items:stretch;
 }
 .modeTile{
   position:relative;display:grid;align-content:end;justify-items:start;gap:8px;
-  width:100%;min-height:clamp(180px,54vw,266px);padding:clamp(14px,4vw,25px);
+  width:100%;min-height:clamp(124px,23dvh,200px);padding:clamp(14px,4vw,25px);
   overflow:hidden;text-align:left;border-radius:26px;cursor:pointer;color:#fff;
   font:inherit;border:1px solid var(--tile-border);isolation:isolate;
   background:radial-gradient(ellipse at 82% 16%,var(--tile-light),transparent 72%),var(--tile-base);
@@ -201,7 +201,7 @@ body[data-view="menu"] #menuScreen.active{
 .dateTile{--tile-base:#41142d;--tile-light:#b83773;--tile-border:#dd79ac}
 .partyTile{--tile-base:#262053;--tile-light:#7247d4;--tile-border:#a693f8}
 .modeArt{
-  position:absolute;z-index:-1;left:45%;top:12%;width:43%;aspect-ratio:3/4;
+  position:absolute;z-index:-1;right:6%;top:12%;height:88%;aspect-ratio:3/4;
   border:1px solid #fff6;border-radius:16px;transform:rotate(17deg);
   display:grid;place-items:center;background:linear-gradient(145deg,#fff3,#fff0);
   box-shadow:-15px 9px 0 -3px #ffffff17,0 13px 26px #0e001c55;

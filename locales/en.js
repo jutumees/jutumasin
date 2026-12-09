@@ -46,6 +46,7 @@ window.JUTUMASIN_LOCALES.en = {
     "partyTitle": "Party",
     "dateTitle": "Date",
     "dateHint": "Questions for dates and couples",
+    "playTitle": "Play",
     "partyHint": "Group games and the player wheel",
     "partyDareOnlyTitle": "Dare or Dare",
     "partyDareOnlySubtitle": "Spin to see who takes the next dare",

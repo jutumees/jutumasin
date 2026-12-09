@@ -43,7 +43,7 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
  }
  await page.screenshot({path:path.join(root,'test-results/side-ad-desktop.png')});
  await page.locator('#openDate').click();
- await page.getByRole('button',{name:/^Dating\b/}).click();
+ await page.getByRole('button',{name:/^Kohtingukaardid\b/}).click();
  assert(await page.locator('#webAd').isVisible(),'desktop rail stays outside gameplay');
  await page.locator('#btnMenu').click();
  await ad.evaluate(n=>n.dataset.adStatus='unfilled');
@@ -59,7 +59,7 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
  assert(await mobile.page.locator('#webAd').isHidden());
  await mobile.page.evaluate(()=>gameConfig.onReady());
  await mobile.page.locator('#openDate').click();
- await mobile.page.getByRole('button',{name:/^Dating\b/}).click();
+ await mobile.page.getByRole('button',{name:/^Kohtingukaardid\b/}).click();
  await mobile.page.evaluate(()=>showAdCard());
  assert.equal(await mobile.page.evaluate(()=>breaks.length),1);
  await mobile.page.evaluate(()=>breaks[0].adBreakDone({breakStatus:'noAdPreloaded'}));
@@ -77,7 +77,7 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
  for(const options of [{native:true},{block:true}]){
   const p=await setup(options);assert.equal(p.loads(),options.native?0:1);
   assert(await p.page.locator('#webAd').isHidden());
-  await p.page.locator('#openDate').click();await p.page.getByRole('button',{name:/^Dating\b/}).click();assert(await p.page.locator('#gameScreen').isVisible());await p.page.close();
+  await p.page.locator('#openDate').click();await p.page.getByRole('button',{name:/^Kohtingukaardid\b/}).click();assert(await p.page.locator('#gameScreen').isVisible());await p.page.close();
  }
  console.log('PASS: one bounded right rail, no menu scroll added, 4 desktop widths, pending/no-fill/blocked collapse, consent gating, no refresh, mobile game ads/no banner, no-fill and pause/resume, Android isolation. Google is mocked; no live ad traffic.');
  }finally{await browser.close();}

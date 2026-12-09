@@ -26,7 +26,7 @@ const server = http.createServer((req,res) => {
     await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
     assert.equal(await page.locator('.modeGrid button').count(),2);
     await page.locator('#openDate').click();
-    await page.getByRole('button',{name:/^Dating\b/}).click();
+    await page.getByRole('button',{name:/^Kohtingukaardid\b/}).click();
     const advance = async()=>{await page.locator('#btnNext').click(); await page.waitForTimeout(250);};
     await advance();await advance();
     assert.equal(await page.evaluate(()=>adCalls.length),0);
@@ -52,7 +52,7 @@ const server = http.createServer((req,res) => {
     assert.equal(await page.evaluate(()=>State.index),8,'menu cancels pending transition');
     await page.reload();
     assert.equal(await page.evaluate(()=>State.viewMode),'game','unfinished game opens automatically');
-    await page.locator('.swipeCard:last-child .starBtn').dispatchEvent('pointerup');
+    await page.locator('.swipeCard:last-child .starBtn').click();
     await page.waitForTimeout(250);
     assert.equal(await page.evaluate(()=>State.bests.Dating.length),1);
     await page.reload();

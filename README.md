@@ -14,7 +14,7 @@ From `code/`, run `Build Android.bat` to build the signed APK and AAB and run An
 
 The build uses `../tools/gradle-8.13`, `../tools/jdk-17.0.18+8` and `../tools/android-sdk`. Keep the private keystore and signing.properties in `../tools/signing/`; back these up securely. Never commit them. Build output and Gradle project caches stay in `../tools/`.
 
-Run `npm test` with Node.js, Playwright and Chrome installed for browser tests. `node tests/card-idea-live.cjs` is a separate manual test that sends one clearly labelled message to the configured Discord webhook; normal tests mock delivery.
+Install Node.js 24 and Google Chrome, then run `npm ci` and `npm test` from the repository root. Android release builds run the same suite before packaging. `node tests/card-idea-live.cjs` is a separate manual test that sends one clearly labelled message to the configured Discord webhook; normal tests mock delivery.
 
 ## Releases
 
@@ -22,7 +22,7 @@ For each release, update `version.js` with the date (DDMMYYYY) and increment bot
 
 ## AdSense
 
-The GitHub Pages publishing root is this repository (`code/` locally). `ads.txt` and `app-ads.txt` must stay at the repository root, not inside another website directory. The domain is configured in `CNAME`.
+GitHub Pages uses the GitHub Actions publishing source. The Pages workflow tests a fresh checkout and publishes its web assets only after the suite passes. `ads.txt` and `app-ads.txt` must stay at the repository root, not inside another website directory. The domain is configured in `CNAME`.
 
 `index.html` includes the AdSense account meta tag. `web-ads.js` loads the publisher's adsbygoogle.js script once, only for jutumasin.com and www.jutumasin.com, and requests ads after the consent callback. It is disabled in the Android WebView, which uses AdMob.
 

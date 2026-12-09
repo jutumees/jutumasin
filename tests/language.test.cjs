@@ -45,7 +45,7 @@ const server=http.createServer((req,res)=>{
   await toggle.click();
   assert.deepEqual(await page.evaluate(()=>({ids:State.cards.map(c=>c.id),index:State.index})),before);
   assert.equal(await page.locator('.swipeCard:last-child .title').textContent(),await page.evaluate(()=>I18n.cardText(State.cards[State.index]).title));
-  await page.locator('.swipeCard:last-child .starBtn').dispatchEvent('pointerup');
+  await page.locator('.swipeCard:last-child .starBtn').click();
   await page.waitForTimeout(250);
   const favouriteId=await page.evaluate(()=>State.bests.Dating[0].card.id);
   await page.locator('#btnMenu').click();
@@ -124,6 +124,7 @@ const server=http.createServer((req,res)=>{
   await blocked.goto(url);await blocked.locator('#languageToggle').click();
   assert.equal(await blocked.locator('html').getAttribute('lang'),'en');
   await blocked.close();
+  await require('./navigation.cjs')(browser, url);
   assert.deepEqual(errors,[]);
   console.log('PASS: translated cards, full UI, saved language, legacy saves, favourites/history, animation/ad switching, empty states, 4 viewport sizes in both languages, blocked storage.');
  }finally{await browser.close();server.close();}

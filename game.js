@@ -6,7 +6,7 @@ const TINTS2 = window.TINTS;
 const t = (key, values) => I18n.t(key, values);
 const isPartyDeck = key => ["Party", "PartyEveryone"].includes(key) || Object.hasOwn(PARTY_DECKS, key);
 const isPartyCard = card => isPartyDeck(card.__deck) || card.id?.startsWith('party-');
-const deckTitle = key => isPartyDeck(key) ? t(key[0].toLowerCase() + key.slice(1) + 'Title') : key || '—';
+const deckTitle = key => key && key !== 'MIX' ? t(key[0].toLowerCase() + key.slice(1) + 'Title') : key || '—';
 const hasWheel = key => key === 'PartyDare' || key === 'PartyDareOnly';
 const playerLimit = 16;
 const nameLimit = 24;
@@ -309,6 +309,7 @@ function makeCard(card, isBehind, mode){
   const choosing = content.dare && !card.choice && mode === "game";
   const wrap = document.createElement("div");
   wrap.className = "swipeCard";
+  wrap.inert = isBehind;
   if(card.__emptyView) wrap.dataset.emptyView = "true";
   wrap.style.transform = isBehind ? "translate3d(0, 10px, 0) scale(0.96)" : "translate3d(0,0,0)";
   wrap.style.opacity = isBehind ? "0.93" : "1";
@@ -364,9 +365,7 @@ function makeCard(card, isBehind, mode){
     starBtn.type = "button";
     starBtn.setAttribute("aria-label", t("favourite"));
     starBtn.innerHTML = "<span>⭐</span>";
-    starBtn.addEventListener("pointerdown", (e)=>{ e.stopPropagation(); e.preventDefault(); });
-    starBtn.addEventListener("pointerup", (e)=>{
-      e.stopPropagation(); e.preventDefault();
+    starBtn.addEventListener("click", ()=>{
       const top = el.deck.querySelector(".swipeCard:last-child");
       if(top === wrap) markBestAndNext(wrap);
     });
@@ -635,7 +634,7 @@ function renderViewCard(){
     const emptyText = mode === "best"
       ? t('emptyBest')
       : t('emptyHistory');
-    const empty = makeCard({title:t('emptyTitle'), desc:emptyText, foot:"• " + dk, __emptyView:true}, false, "view");
+    const empty = makeCard({title:t('emptyTitle'), desc:emptyText, foot:"• " + deckTitle(dk), __emptyView:true}, false, "view");
     host.appendChild(empty);
     updateButtons();
     return;

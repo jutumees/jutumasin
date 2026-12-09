@@ -7,14 +7,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.gstatic.com https://www.googletagservices.com https://*.googleadservices.com https://*.adtrafficquality.google; connect-src https:; frame-src 'self' https:; media-src https:; object-src 'none'; base-uri 'none'" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23ff4da6%22/><text x=%2232%22 y=%2242%22 font-size=%2232%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>JM</text></svg>">
   <title>Jutumasin</title>
-  <link rel="stylesheet" href="style.css?v=754f59f27097" />
+  <link rel="stylesheet" href="style.css?v=b1b6ae6dbeb8" />
 </head>
 
 <body data-view="menu">
   <div class="bgHearts"></div>
   <div class="bgHearts2"></div>
 
-  <aside id="webAd" class="webAd webAdRight" aria-label="Advertisement" hidden><div class="webAdLabel" data-i18n="ad">Reklaam</div></aside>
+  <aside id="webAd" class="webAd webAdRight" aria-label="Reklaam" data-i18n-label="ad" hidden><div class="webAdLabel" data-i18n="ad">Reklaam</div></aside>
   <div class="app">
     <header>
       <div class="headerTop">
@@ -32,12 +32,12 @@
           <div class="modeGrid">
             <button type="button" class="modeTile dateTile" id="openDate">
               <span class="modeArt" aria-hidden="true"><img src="assets/dating.png" alt=""></span>
-              <span class="modeName" data-i18n="dateTitle">Date</span>
+              <span class="modeName" data-i18n="dateTitle">Kohting</span>
               <span class="modeHint" data-i18n="dateHint"></span>
             </button>
             <button type="button" class="modeTile partyTile" id="openParty">
               <span class="modeArt" aria-hidden="true"><img src="assets/party.png" alt=""></span>
-              <span class="modeName" data-i18n="partyTitle">Party</span>
+              <span class="modeName" data-i18n="playTitle">Mängi</span>
               <span class="modeHint" data-i18n="partyHint"></span>
             </button>
           </div>
@@ -49,7 +49,7 @@
       </section>
 
       <section id="dateScreen" class="screen menuPage" aria-labelledby="dateHeading">
-        <h2 id="dateHeading" class="screenHeading" data-i18n="dateTitle">Date</h2>
+        <h2 id="dateHeading" class="screenHeading" data-i18n="dateTitle">Kohting</h2>
         <div class="grid" id="menuGrid"></div>
       </section>
 
@@ -72,8 +72,8 @@
               <form id="cardIdeaForm">
                 <label for="ideaType" data-i18n="ideaType">Kaarditüüp</label>
                 <select id="ideaType" required>
-                  <option value="Dating">Dating</option><option value="Spicy">Spicy</option>
-                  <option value="Couples">Couples</option><option value="Party">Party</option>
+                  <option value="Dating" data-i18n="datingTitle">Dating</option><option value="Spicy" data-i18n="spicyTitle">Spicy</option>
+                  <option value="Couples" data-i18n="couplesTitle">Couples</option><option value="Party" data-i18n="partyTitle">Seltskond</option>
                 </select>
                 <label for="ideaText" data-i18n="ideaText">Kaarditekst</label>
                 <textarea id="ideaText" rows="5" maxlength="720" required aria-describedby="ideaCount ideaNotice"></textarea>
@@ -92,7 +92,7 @@
       </section>
 
       <section id="partyScreen" class="screen menuPage" aria-labelledby="partyHeading">
-        <h2 id="partyHeading" class="screenHeading" data-i18n="partyTitle">Party</h2>
+        <h2 id="partyHeading" class="screenHeading" data-i18n="partyTitle">Seltskond</h2>
         <div class="grid partyGrid" id="partyGrid">
           <button class="choice" type="button" data-deck="PartyTruth">
             <span class="partyModeIcon" aria-hidden="true">❝</span>
@@ -164,16 +164,16 @@
     </div>
   </div>
 
-  <script src="version.js?v=62b601c491e5"></script>
-  <script src="locales/et.js?v=5c9fcb8b2d56"></script>
-  <script src="locales/en.js?v=5696244721bd"></script>
-  <script src="locales/legacy.js?v=8e3f7b459a74"></script>
-  <script src="i18n.js?v=69bfab1045c2"></script>
-  <script src="decks.js?v=e78bec47352b"></script>
-  <script src="ad-cadence.js?v=3b2a4ff8240c"></script>
+  <script src="version.js?v=6e7a4e4f7e12"></script>
+  <script src="locales/et.js?v=99dbc2641c7c"></script>
+  <script src="locales/en.js?v=3d55752d0d75"></script>
+  <script src="locales/legacy.js?v=81c4b0eac5f7"></script>
+  <script src="i18n.js?v=019d45fb5784"></script>
+  <script src="decks.js?v=57c57906aaf9"></script>
+  <script src="ad-cadence.js?v=2fb452261834"></script>
   <script src="party-wheel.js?v=7d96ab004847"></script>
-  <script src="game.js?v=f882c87d8407"></script>
+  <script src="game.js?v=d07b263c8a04"></script>
   <script src="card-idea.js?v=579a1d1de61f"></script>
-  <script src="web-ads.js?v=04b1fa036f73"></script>
+  <script src="web-ads.js?v=6872895dc6de"></script>
 </body>
 </html>

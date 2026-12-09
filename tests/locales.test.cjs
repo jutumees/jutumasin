@@ -10,6 +10,7 @@ const {et,en} = context.window.JUTUMASIN_LOCALES;
 test('language catalogs cover identical UI keys, placeholders and stable card IDs',()=>{
  assert.deepEqual(Object.keys(et.ui),Object.keys(en.ui));
  for(const key of Object.keys(et.ui)){
+  assert(et.ui[key].trim(),key);
   assert(en.ui[key].trim(),key);
   assert.deepEqual(et.ui[key].match(/\{\w+\}/g),en.ui[key].match(/\{\w+\}/g),key);
  }
@@ -53,5 +54,18 @@ test('Every active deck has at least 50 unique cards and Truth or Dare has two c
   const dares = locale.decks.PartyDare.map(card=>card.dare);
   assert(dares.every(dare=>dare.trim()));
   assert.equal(new Set(dares).size,dares.length);
+ }
+});
+
+test('every UI translation referenced by HTML or scripts exists in both catalogs', () => {
+ const root = path.join(__dirname, '..');
+ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+ const keys = new Set(Array.from(html.matchAll(/data-i18n(?:-label)?="([^"]+)"/g), match => match[1]));
+ for (const script of ['game.js','i18n.js','card-idea.js']) {
+  const source = fs.readFileSync(path.join(root, script), 'utf8');
+  for (const match of source.matchAll(/\bt\(\s*['"]([^'"]+)['"]\s*[,)]/g)) keys.add(match[1]);
+ }
+ for (const [lang, locale] of Object.entries({et,en})) {
+  for (const key of keys) assert(locale.ui[key]?.trim(), lang + '.' + key);
  }
 });

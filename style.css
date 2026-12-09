@@ -828,3 +828,88 @@ body[data-deck="Party"] .title{ font-size:min(clamp(22px,6vw,32px),3.6dvh); }
 .playerForm .noRepeat{ background:none; border:0; padding:2px 0; gap:10px; font-size:14px; font-weight:600; color:var(--muted); justify-self:start; }
 .playerForm .noRepeatBox{ flex-basis:20px; height:20px; border-radius:6px; border-width:1.5px; }
 .playerForm .noRepeat input:checked + .noRepeatBox::after{ font-size:14px; }
+
+/* Party mode: blue cards (same blue family as the Couples deck). */
+body[data-deck="Party"]{ --deckA: rgba(110,175,255,.16); --deckB: rgba(55,120,255,.12); }
+body[data-deck="Party"] .swipeCard{
+  background:linear-gradient(180deg,#0d1a3a,#070d22);
+  border-color:rgba(110,175,255,.38);
+}
+body[data-deck="Party"] .foot{ border-top-color:rgba(110,175,255,.25); color:#a9c3ea; }
+body[data-deck="Party"] .cardPlayer{ background:rgba(110,175,255,.18); border-color:rgba(110,175,255,.55); }
+body[data-deck="Party"] .cardTurnLabel,
+body[data-deck="Party"] .title{ color:#a9c3ea; }
+body[data-deck="Party"] .cardChoices button.ctrl{
+  background:linear-gradient(180deg, rgba(110,175,255,.22), rgba(0,0,0,.25));
+  border-color:rgba(110,175,255,.35);
+}
+body[data-deck="Party"] .starBtn{ border-color:rgba(110,175,255,.45); color:#9cc4ff; }
+
+/* Home tiles: small hearts drifting up inside, like the "Alusta SIIT" tile. */
+.modeTile::before{
+  content:""; position:absolute; inset:0; z-index:-2; pointer-events:none; border-radius:inherit;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23ffd1ea' fill-opacity='0.09'%3E%3Ctext x='24' y='110' font-size='64'%3E%E2%99%A5%3C/text%3E%3Ctext x='140' y='190' font-size='54'%3E%E2%99%A5%3C/text%3E%3Ctext x='170' y='78' font-size='44'%3E%E2%99%A5%3C/text%3E%3Ctext x='60' y='240' font-size='38'%3E%E2%99%A5%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size:260px 260px; background-repeat:repeat;
+  animation:tileHearts 9s linear infinite;
+}
+.partyTile::before{ animation-duration:11s; background-position:130px 0; }
+@keyframes tileHearts{ from{ background-position-y:0 } to{ background-position-y:-260px } }
+.modeTile:hover::before{ animation-duration:3s; }
+
+/* Home: the little card inside the Mängi tile is blue, like party cards. */
+.partyTile .modeArt{
+  background:linear-gradient(145deg, rgba(110,175,255,.38), rgba(55,120,255,.10));
+  border-color:rgba(160,200,255,.6);
+  box-shadow:-15px 9px 0 -3px rgba(110,175,255,.16), 0 13px 26px #050c2a66;
+}
+.partyTile .modeArt img{ filter:hue-rotate(-115deg) saturate(1.15) drop-shadow(0 6px 8px #05103080); }
+
+/* ===== Motion polish (all switched off by prefers-reduced-motion) ===== */
+:root{ --ease-out:cubic-bezier(.2,.8,.2,1); --ease-spring:cubic-bezier(.34,1.4,.64,1); }
+@keyframes screen-in{ from{ opacity:0; translate:0 12px } to{ opacity:1; translate:0 0 } }
+@keyframes rise-in{ from{ opacity:0; translate:0 18px; scale:.97 } to{ opacity:1; translate:0 0; scale:1 } }
+@keyframes fade-up{ from{ opacity:0; translate:0 10px } to{ opacity:1; translate:0 0 } }
+@keyframes pop-in{ 0%{ opacity:0; scale:.6 } 70%{ opacity:1; scale:1.06 } 100%{ scale:1 } }
+
+.screen.active{ animation:screen-in .32s var(--ease-out) both; }
+#gameScreen.active{ animation-duration:.22s; }
+
+/* Tiles and choices arrive one after another */
+.modeGrid .modeTile,#menuGrid .choice,.partyGrid .choice{ animation:rise-in .46s var(--ease-out) both; }
+.modeGrid .modeTile:nth-child(2),#menuGrid .choice:nth-child(2),.partyGrid .choice:nth-child(2){ animation-delay:.06s; }
+#menuGrid .choice:nth-child(3),.partyGrid .choice:nth-child(3){ animation-delay:.12s; }
+#menuGrid .choice:nth-child(4){ animation-delay:.18s; }
+
+/* Hover / press feel */
+.modeTile,.choice,button.ctrl,.partyAction,.addPlayer,.removePlayer,.languageBtn,.aboutBtn,.starBtn{
+  transition:transform .18s var(--ease-out), border-color .18s, background .18s, box-shadow .18s, opacity .18s;
+}
+.choice:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,.35); }
+.modeTile:active,.choice:active,button.ctrl:active,.partyAction:active,.addPlayer:active,.languageBtn:active,.aboutBtn:active{ transform:scale(.97); }
+.removePlayer:active{ transform:scale(.88); }
+.starBtn:active{ transform:scale(.85); }
+.partyAction:not(:disabled):hover{ box-shadow:0 10px 30px rgba(255,77,166,.28); }
+
+/* Card content eases in each time a new card or choice appears */
+.swipeCard:last-child .inner > :not(.foot){ animation:fade-up .34s var(--ease-out) both; }
+.swipeCard:last-child .inner > :nth-child(2){ animation-delay:.04s; }
+.swipeCard:last-child .inner > :nth-child(3){ animation-delay:.08s; }
+.swipeCard:last-child .inner > :nth-child(4){ animation-delay:.12s; }
+.cardPlayer{ animation:pop-in .42s var(--ease-spring) both; }
+
+/* Wheel panel and winner */
+.wheelPanel:not([hidden]){ animation:screen-in .3s var(--ease-out) both; }
+#wheelStatus:not(:empty){ animation:pop-in .45s var(--ease-spring) both; }
+.wheelFrame{ transition:box-shadow .4s; }
+
+/* Player chips leave the list smoothly when re-rendered */
+.playerChip{ animation:none; }
+.playerChip:last-child{ animation:rise-in .24s var(--ease-out) both; }
+.partyGrid .choiceIcon{ width:min(clamp(60px,16vw,88px),9dvh); height:min(clamp(60px,16vw,88px),9dvh); }
+
+/* Winner: darken the wheel so the chosen name reads clearly on top. */
+.wheelDisc::after{ content:""; position:absolute; inset:0; border-radius:50%; background:rgba(8,0,8,.82); opacity:0; transition:opacity .35s var(--ease-out); pointer-events:none; }
+.wheelFrame.landed .wheelDisc::after{ opacity:1; }
+.wheelFrame.landed .wheelHub{ opacity:0; transition:opacity .25s; }
+#wheelStatus{ background:rgba(10,0,10,.92); border:1px solid rgba(255,77,166,.6); }
+#wheelStatus.winner{ color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.8); }

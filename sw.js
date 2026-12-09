@@ -1,8 +1,9 @@
 // Keeps the website playable offline after the first visit.
 // Pages and scripts: network first, cache as fallback. Images and sounds: cache first.
-const CACHE = 'jutumasin-offline-v1';
+const CACHE = 'jutumasin-offline-v2';
 const CORE = ['./', 'index.html', 'assets/logo.png', 'assets/dating.png', 'assets/party.png',
-  'assets/mix.png', 'assets/spicy.png', 'assets/couples.png'];
+  'assets/mix.png', 'assets/spicy.png', 'assets/couples.png',
+  'assets/party-truth.png', 'assets/party-dare.png', 'assets/party-dare-only.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

@@ -1,8 +1,9 @@
 (() => {
   const turn = 2 * Math.PI;
   const palette = [
-    ['#a8326c', '#3d0d27'], ['#7a2452', '#2a0819'], ['#b84a7e', '#46102e'], ['#8c2b5d', '#300a1f'],
-    ['#9e3a6a', '#380c25'], ['#6e2048', '#250716'], ['#b5577f', '#4a1431'], ['#842a57', '#2d091c']
+    ['#d4518a', '#4a1230'], ['#4677d6', '#14244f'], ['#2fa596', '#0e3b36'], ['#8f62da', '#2e1a52'],
+    ['#e2705f', '#521a16'], ['#43a872', '#123d27'], ['#c84aa4', '#47123a'], ['#5e68cf', '#1c1f4f'],
+    ['#3f9bd0', '#123449'], ['#a8558f', '#3a1532']
   ];
   const FONT = '"Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, Arial, sans-serif';
   const easeOut = t => 1 - Math.pow(1 - t, 4);
@@ -32,7 +33,7 @@
       const ctx = this.context;
       const size = this.canvas.width;
       const radius = size / 2;
-      const rim = radius * .955;
+      const rim = radius * .925;
       const step = turn / Math.max(players.length, 1);
       ctx.clearRect(0, 0, size, size);
       ctx.save();
@@ -43,8 +44,8 @@
         const [light, dark] = palette[index % palette.length];
         const fill = ctx.createRadialGradient(0, 0, radius * .12, 0, 0, rim);
         fill.addColorStop(0, dark);
-        fill.addColorStop(.75, light);
-        fill.addColorStop(1, dark);
+        fill.addColorStop(.85, light);
+        fill.addColorStop(1, light);
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.arc(0, 0, rim, angle - step / 2, angle + step / 2);
@@ -55,8 +56,8 @@
           ctx.fillStyle = 'rgba(10,0,20,.58)';
           ctx.fill();
         }
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = 'rgba(255,77,166,.45)';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(10,0,12,.45)';
         ctx.stroke();
 
         ctx.save();
@@ -71,30 +72,40 @@
         ctx.font = `900 ${fontSize}px ${FONT}`;
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = fontSize * .16;
-        ctx.strokeStyle = 'rgba(30,0,40,.75)';
-        ctx.strokeText(name, outer, 0, maxWidth);
+        ctx.shadowColor = 'rgba(0,0,0,.55)';
+        ctx.shadowBlur = fontSize * .18;
+        ctx.shadowOffsetY = fontSize * .05;
         ctx.fillStyle = '#fff';
         ctx.fillText(name, outer, 0, maxWidth);
+        ctx.shadowColor = 'transparent';
         ctx.restore();
       });
 
-      // Gold rim with bulbs.
-      ctx.beginPath();
-      ctx.arc(0, 0, rim + radius * .022, 0, turn);
-      ctx.lineWidth = radius * .05;
-      const gold = ctx.createLinearGradient(-radius, -radius, radius, radius);
-      gold.addColorStop(0, '#d9a9c6'); gold.addColorStop(.5, '#8c2b5d'); gold.addColorStop(1, '#d9a9c6');
-      ctx.strokeStyle = gold;
-      ctx.stroke();
-      const bulbs = 24;
-      for(let i = 0; i < bulbs; i++){
-        const a = i * turn / bulbs;
-        ctx.beginPath();
-        ctx.arc(Math.cos(a) * (rim + radius * .022), Math.sin(a) * (rim + radius * .022), radius * .014, 0, turn);
-        ctx.fillStyle = i % 2 ? '#ffe9f5' : '#d9a9c6';
-        ctx.fill();
+      // Soft inner shadow so the slices sink into the rim.
+      const shade = ctx.createRadialGradient(0, 0, rim * .78, 0, 0, rim);
+      shade.addColorStop(0, 'rgba(0,0,0,0)');
+      shade.addColorStop(1, 'rgba(0,0,0,.32)');
+      ctx.beginPath(); ctx.arc(0, 0, rim, 0, turn); ctx.fillStyle = shade; ctx.fill();
+
+      // Clean dark rim with a fine light edge on both sides and a peg at every slice border.
+      const band = radius - rim;
+      ctx.beginPath(); ctx.arc(0, 0, rim + band / 2, 0, turn);
+      ctx.lineWidth = band; ctx.strokeStyle = '#14000f'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, rim + 2, 0, turn);
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, radius - 4, 0, turn);
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,77,166,.55)'; ctx.stroke();
+      if(players.length > 1){
+        players.forEach((_, index)=>{
+          const a = -Math.PI / 2 + index * step - step / 2;
+          const r = rim + band / 2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * r, Math.sin(a) * r, band * .2, 0, turn);
+          ctx.fillStyle = '#ffe9f5';
+          ctx.shadowColor = 'rgba(255,77,166,.8)'; ctx.shadowBlur = 12;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
       }
       ctx.restore();
     }

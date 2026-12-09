@@ -46,8 +46,9 @@ module.exports = async function verifyNavigation(browser, url) {
           await progress(pos);
         }
         await click('#btnMenu');
-        for (const [i, name] of [[4,'history'],[5,'best']]) {
-          await page.locator('#menuGrid button').nth(i).click();
+        assert.equal(await page.locator('#menuGrid button').count(), 4, 'Date lists only the four decks');
+        for (const name of ['history','best']) {
+          await page.evaluate(name => openList(name, 'Dating'), name);
           await screen(name);
           await click('#btnNext');
           assert.equal(await page.locator('#' + name + 'Pos').textContent(), '2');
@@ -61,11 +62,17 @@ module.exports = async function verifyNavigation(browser, url) {
           await click('[data-deck="' + key + '"].choice');
           if (key !== 'PartyTruth') {
             await screen('setup');
-            await page.locator('#playerNames').fill('Mari\nJüri');
-            await click('#playerForm button');
+            if (!(await page.locator('#playerList li').count())) {
+              for (const name of ['Mari','Jüri']) {
+                await page.locator('#playerInput').fill(name);
+                await page.locator('#playerInput').press('Enter');
+              }
+            }
+            await click('#startPlayers');
             await click('#editPlayers');
-            await page.locator('#playerNames').fill('Mari\nLiis');
-            await click('#playerForm button');
+            await page.locator('#playerList .removePlayer').last().click();
+            await page.locator('#playerInput').fill('Liis');
+            await click('#startPlayers');
             assert(await page.locator('#btnNext').isDisabled());
             await click('#spinWheel');
             const player = page.locator('#deck .cardPlayer').last();

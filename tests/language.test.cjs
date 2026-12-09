@@ -49,7 +49,7 @@ const server=http.createServer((req,res)=>{
   await page.waitForTimeout(250);
   const favouriteId=await page.evaluate(()=>State.bests.Dating[0].card.id);
   await page.locator('#btnMenu').click();
-  await page.getByRole('button',{name:/^Favourites\b/}).click();
+  await page.evaluate(()=>openList('best','Dating'));
   assert.equal(await page.locator('#bestDeck .desc').textContent(),await page.evaluate(id=>JUTUMASIN_LOCALES.en.decks.Dating.find(c=>c.id===id).desc,favouriteId));
   await toggle.click();
   assert.equal(await page.locator('#bestDeck .desc').textContent(),await page.evaluate(id=>JUTUMASIN_LOCALES.et.decks.Dating.find(c=>c.id===id).desc,favouriteId));
@@ -81,7 +81,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>State.viewMode),'game','legacy save resumes automatically');
   await page.locator('#btnMenu').click();
   assert.equal(await page.getByRole('heading',{name:'Resume game',exact:true}).count(),0);
-  await page.getByRole('button',{name:/^History\b/}).click();
+  await page.evaluate(()=>openList('history','Dating'));
   assert.equal(await page.locator('#historyDeck .desc').textContent(),await page.evaluate(()=>I18n.cardText(State.histories.Dating[0].card).desc));
   // Switching during an animation cancels it without advancing or recording twice.
   await page.reload();

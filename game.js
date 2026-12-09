@@ -9,7 +9,8 @@ const isPartyCard = card => isPartyDeck(card.__deck) || card.id?.startsWith('par
 const deckTitle = key => key && key !== 'MIX' ? t(key[0].toLowerCase() + key.slice(1) + 'Title') : key || '—';
 const hasWheel = key => key === 'PartyDare' || key === 'PartyDareOnly';
 const playerLimit = 16;
-const nameLimit = 24;
+const nameLimit = 25;
+let draftPlayers = [];
 const wheel = new PartyWheel(document.getElementById('playerWheel'));
 let setupDeck = 'PartyDare';
 let resumeAfterSetup = false;
@@ -31,7 +32,8 @@ const State = {
   viewDeckKey: null,
   viewMode: "menu",
   viewPos: 0,
-  players: []
+  players: [],
+  draftPlayers: []
 };
 
 const el = {
@@ -60,12 +62,15 @@ const el = {
   btnNext: document.getElementById("btnNext"),
   brandHome: document.getElementById("brandHome"),
   setupHeading: document.getElementById('setupHeading'),
-  names: document.getElementById('playerNames'),
+  nameInput: document.getElementById('playerInput'),
+  playerList: document.getElementById('playerList'),
+  playerCount: document.getElementById('playerCount'),
   playerError: document.getElementById('playerError'),
   wheelPanel: document.getElementById('wheelPanel'),
   wheelStatus: document.getElementById('wheelStatus'),
   spin: document.getElementById('spinWheel'),
-  editPlayers: document.getElementById('editPlayers')
+  editPlayers: document.getElementById('editPlayers'),
+  playerForm: document.getElementById('playerForm')
 };
 
 function setDeckTheme(key){
@@ -95,21 +100,13 @@ function showScreen(name){
   saveGame();
 }
 
-function totalCount(map){
-  let n=0; Object.keys(map).forEach(k => n += (map[k]?.length || 0)); return n;
-}
-
 function buildMenu(){
-  const hTotal = totalCount(State.histories);
-  const bTotal = totalCount(State.bests);
   const items = [
     { title:t('mixTitle'), sub:t('mixSubtitle'), icon:'assets/mix.png', action:()=>startMixedGame(), big:true },
     ...Object.keys(DECKS2).map(key => ({
       title:t(key.toLowerCase() + 'Title'), sub:t(key.toLowerCase() + 'Subtitle'),
       icon:`assets/${key.toLowerCase()}.png`, action:()=>startGame(key)
-    })),
-    { title:t('historyTitle'), sub:t('historySubtitle', {count:hTotal}), icon:'assets/history.png', action:()=>openDeckPicker('history') },
-    { title:t('bestTitle'), sub:t('bestSubtitle', {count:bTotal}), icon:'assets/best.png', action:()=>openDeckPicker('best') }
+    }))
   ];
   el.menuGrid.innerHTML = "";
   items.forEach(it=>{
@@ -123,16 +120,6 @@ function buildMenu(){
     c.addEventListener("click", it.action);
     el.menuGrid.appendChild(c);
   });
-}
-
-function openDeckPicker(mode){
-  const store = (mode==="history") ? State.histories : State.bests;
-
-  let dk = State.deckKey || "Dating";
-  if(!store[dk] || !store[dk].length){
-    dk = DECK_KEYS.find(k => store[k] && store[k].length) || "Dating";
-  }
-  openList(mode, dk);
 }
 
 function updateButtons(){
@@ -236,9 +223,12 @@ function openPlayerSetup(deckKey, resume = false){
   setupDeck = deckKey;
   resumeAfterSetup = resume;
   el.setupHeading.textContent = deckTitle(deckKey);
-  el.names.value = State.players.join('\n');
+  draftPlayers = (State.draftPlayers?.length ? State.draftPlayers : State.players).slice(0, playerLimit);
+  el.nameInput.value = '';
   el.playerError.textContent = '';
+  renderPlayerList();
   showScreen('setup');
+  if(matchMedia('(pointer: fine)').matches) el.nameInput.focus();
 }
 
 function validPlayers(names){
@@ -247,22 +237,79 @@ function validPlayers(names){
     new Set(names.map(name => name.normalize('NFC').toLowerCase())).size === names.length;
 }
 
-document.getElementById('playerForm').addEventListener('submit', event=>{
+const sameName = (a, b) => a.normalize('NFC').toLowerCase() === b.normalize('NFC').toLowerCase();
+
+function renderPlayerList(){
+  el.playerList.innerHTML = '';
+  draftPlayers.forEach((name, index)=>{
+    const item = document.createElement('li');
+    item.className = 'playerChip';
+    item.style.setProperty('--hue', String((index * 47 + 320) % 360));
+    const number = document.createElement('span');
+    number.className = 'playerNum';
+    number.textContent = String(index + 1);
+    const label = document.createElement('span');
+    label.className = 'playerName';
+    label.textContent = name;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'removePlayer';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', t('removePlayer', {name}));
+    remove.addEventListener('click', ()=>{
+      draftPlayers.splice(index, 1);
+      el.playerError.textContent = '';
+      renderPlayerList();
+    });
+    item.append(number, label, remove);
+    el.playerList.appendChild(item);
+  });
+  el.playerCount.textContent = `${draftPlayers.length} / ${playerLimit}`;
+  State.draftPlayers = draftPlayers.slice();
+  saveGame();
+}
+
+function addPlayerFromInput(){
+  const names = el.nameInput.value.split(/[\n,]/).map(name=>name.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  if(!names.length) return false;
+  for(const raw of names){
+    const name = Array.from(raw).slice(0, nameLimit).join('');
+    if(draftPlayers.length >= playerLimit){ el.playerError.textContent = t('playerFull'); break; }
+    if(draftPlayers.some(existing=>sameName(existing, name))){ el.playerError.textContent = t('playerDuplicate'); continue; }
+    draftPlayers.push(name);
+    el.playerError.textContent = '';
+  }
+  el.nameInput.value = '';
+  renderPlayerList();
+  el.nameInput.focus();
+  return true;
+}
+
+el.nameInput.addEventListener('keydown', event=>{
+  if(event.key !== 'Enter') return;
   event.preventDefault();
-  const players = el.names.value.split(/\r?\n/).map(name=>name.trim()).filter(Boolean);
+  if(!addPlayerFromInput() && draftPlayers.length >= 2) el.playerForm.requestSubmit();
+});
+el.nameInput.addEventListener('input', ()=>{ el.playerError.textContent = ''; });
+document.getElementById('addPlayer').addEventListener('click', addPlayerFromInput);
+
+el.playerForm.addEventListener('submit', event=>{
+  event.preventDefault();
+  if(el.nameInput.value.trim()) addPlayerFromInput();
+  const players = draftPlayers.slice();
   if(!validPlayers(players)){
     el.playerError.textContent = t('playerInvalid');
-    el.names.focus();
+    el.nameInput.focus();
     return;
   }
   State.players = players;
+  State.draftPlayers = [];
   if(!resumeAfterSetup){ startGame(setupDeck); return; }
   setDeckTheme(State.deckKey);
   showScreen('game');
   renderStack();
   updateProgress();
 });
-el.names.addEventListener('input', ()=>{ el.playerError.textContent = ''; });
 el.editPlayers.addEventListener('click', ()=>openPlayerSetup(State.deckKey, true));
 el.spin.addEventListener('click', ()=>{
   if(!needsPlayer() || adActive || webBreakActive || wheel.spinning) return;
@@ -332,8 +379,17 @@ function makeCard(card, isBehind, mode){
   inner.querySelector('.desc').textContent = choosing ? '' : card.choice === 'dare' ? content.dare : content.desc;
   if(card.player || card.__deck === 'PartyTruth'){
     const turn = document.createElement('div');
-    turn.className = 'cardPlayer';
-    turn.textContent = card.player || t('allAnswer');
+    turn.className = 'cardTurn';
+    if(card.player){
+      const label = document.createElement('span');
+      label.className = 'cardTurnLabel';
+      label.textContent = t('turnLabel');
+      turn.appendChild(label);
+    }
+    const who = document.createElement('div');
+    who.className = 'cardPlayer';
+    who.textContent = card.player || t('allAnswer');
+    turn.appendChild(who);
     title.before(turn);
   }
   if(choosing && !isBehind){
@@ -751,6 +807,9 @@ function restoreGame(){
       || (s.deckKey !== null && !DECK_KEYS.includes(s.deckKey))) return;
     Object.assign(State, {deckKey:s.deckKey, cards:s.cards, index:s.index, histories:s.histories, bests:s.bests});
     if(validPlayers(s.players)) State.players = s.players;
+    if(Array.isArray(s.draftPlayers) && s.draftPlayers.length <= playerLimit
+      && s.draftPlayers.every(name=>typeof name === 'string' && name.trim() && Array.from(name).length <= nameLimit))
+      State.draftPlayers = s.draftPlayers;
     if(['party', 'date'].includes(s.viewMode)) State.viewMode = s.viewMode;
     State.cards.forEach(I18n.migrate);
     for(const store of [State.histories, State.bests]) {
@@ -867,6 +926,7 @@ document.getElementById('languageToggle').addEventListener('click', () => {
   if(State.viewMode === 'setup'){
     el.setupHeading.textContent = deckTitle(setupDeck);
     if(el.playerError.textContent) el.playerError.textContent = t('playerInvalid');
+    renderPlayerList();
   }
   buildMenu();
   if(State.viewMode === 'game') { renderStack(); updateProgress(); }
@@ -874,3 +934,8 @@ document.getElementById('languageToggle').addEventListener('click', () => {
   updateButtons();
   saveGame();
 });
+
+// Website offline play: after one visit the service worker serves the cached game.
+if('serviceWorker' in navigator && !window.AndroidApp && !navigator.webdriver && location.protocol === 'https:'){
+  addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(error=>console.warn('Offline cache unavailable', error)));
+}

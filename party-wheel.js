@@ -1,85 +1,164 @@
 (() => {
   const turn = 2 * Math.PI;
-  const colors = ['#7a3df0', '#bd287c', '#205db0', '#702abc', '#ae3b69', '#176e77'];
+  const palette = [
+    ['#ff4fa3', '#9c1460'], ['#8b5cff', '#3f1aa8'], ['#ff9a3d', '#b4430c'],
+    ['#27c4d9', '#0b5f86'], ['#f2508b', '#7d1240'], ['#5f7bff', '#22308f'],
+    ['#ffc23d', '#a8650a'], ['#3fd09a', '#0d7052']
+  ];
+  const easeOut = t => 1 - Math.pow(1 - t, 4);
 
   window.PartyWheel = class {
     constructor(canvas){
       this.canvas = canvas;
       this.context = canvas.getContext('2d');
+      this.frame = canvas.closest('.wheelFrame');
+      this.pointer = this.frame.querySelector('.wheelPointer');
       this.players = [];
       this.rotation = 0;
       this.spinning = false;
+      this.winner = -1;
     }
 
     draw(players){
       if(players === this.players) return;
       this.cancel();
       this.players = players;
+      this.winner = -1;
+      this.render();
+    }
+
+    render(){
+      const players = this.players;
       const ctx = this.context;
-      const radius = this.canvas.width / 2;
-      const step = turn / players.length;
-      ctx.clearRect(0, 0, radius * 2, radius * 2);
+      const size = this.canvas.width;
+      const radius = size / 2;
+      const rim = radius * .955;
+      const step = turn / Math.max(players.length, 1);
+      ctx.clearRect(0, 0, size, size);
       ctx.save();
       ctx.translate(radius, radius);
+
       players.forEach((name, index)=>{
         const angle = -Math.PI / 2 + index * step;
-        const fill = ctx.createRadialGradient(0, 0, radius * .15, 0, 0, radius);
-        fill.addColorStop(0, '#24143d');
-        fill.addColorStop(1, colors[index % colors.length]);
+        const [light, dark] = palette[index % palette.length];
+        const fill = ctx.createRadialGradient(0, 0, radius * .12, 0, 0, rim);
+        fill.addColorStop(0, dark);
+        fill.addColorStop(.75, light);
+        fill.addColorStop(1, dark);
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.arc(0, 0, radius - 5, angle - step / 2, angle + step / 2);
+        ctx.arc(0, 0, rim, angle - step / 2, angle + step / 2);
         ctx.closePath();
         ctx.fillStyle = fill;
         ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#e9d9ff70';
+        if(this.winner >= 0 && this.winner !== index){
+          ctx.fillStyle = 'rgba(10,0,20,.58)';
+          ctx.fill();
+        }
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = 'rgba(255,240,250,.85)';
         ctx.stroke();
+
         ctx.save();
         ctx.rotate(angle);
-        ctx.translate(radius * .63, 0);
-        if(Math.cos(angle) < -.001) ctx.rotate(Math.PI);
-        ctx.font = '800 48px system-ui';
-        ctx.fillStyle = '#fff';
-        ctx.textAlign = 'center';
+        const outer = rim * .9;
+        const inner = radius * .2;
+        const maxWidth = outer - inner;
+        const chord = 2 * (radius * .55) * Math.sin(Math.min(step, Math.PI) / 2);
+        ctx.font = '900 100px system-ui, "Segoe UI", sans-serif';
+        const measured = ctx.measureText(name).width || 1;
+        const fontSize = Math.max(22, Math.min(130, 100 * maxWidth / measured, chord * .62));
+        ctx.font = `900 ${fontSize}px system-ui, "Segoe UI", sans-serif`;
+        ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        ctx.fillText(name, 0, 0, radius * .59);
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = fontSize * .16;
+        ctx.strokeStyle = 'rgba(30,0,40,.75)';
+        ctx.strokeText(name, outer, 0, maxWidth);
+        ctx.fillStyle = '#fff';
+        ctx.fillText(name, outer, 0, maxWidth);
         ctx.restore();
       });
+
+      // Gold rim with bulbs.
+      ctx.beginPath();
+      ctx.arc(0, 0, rim + radius * .022, 0, turn);
+      ctx.lineWidth = radius * .05;
+      const gold = ctx.createLinearGradient(-radius, -radius, radius, radius);
+      gold.addColorStop(0, '#fff0b8'); gold.addColorStop(.5, '#e0a13a'); gold.addColorStop(1, '#fff0b8');
+      ctx.strokeStyle = gold;
+      ctx.stroke();
+      const bulbs = 24;
+      for(let i = 0; i < bulbs; i++){
+        const a = i * turn / bulbs;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * (rim + radius * .022), Math.sin(a) * (rim + radius * .022), radius * .014, 0, turn);
+        ctx.fillStyle = i % 2 ? '#fffbe8' : '#ffd36b';
+        ctx.fill();
+      }
       ctx.restore();
     }
 
     async spin(onLand){
       if(this.spinning || this.players.length < 2) return;
       this.spinning = true;
-      const index = Math.floor(Math.random() * this.players.length);
+      if(this.winner >= 0){ this.winner = -1; this.render(); }
+      const count = this.players.length;
+      const index = Math.floor(Math.random() * count);
       const player = this.players[index];
-      const slice = 360 / this.players.length;
-      const goal = (360 - index * slice + (Math.random() - .5) * slice * .55) % 360;
-      const end = this.rotation + 1800 + (goal - this.rotation + 720) % 360;
+      const slice = 360 / count;
+      const goal = ((360 - index * slice + (Math.random() - .5) * slice * .7) % 360 + 360) % 360;
+      const start = this.rotation;
+      const end = start + 360 * (7 + Math.floor(Math.random() * 3)) + ((goal - start) % 360 + 360) % 360;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const animation = this.canvas.animate([
-        {transform: `rotate(${this.rotation}deg)`},
-        {transform: `rotate(${end}deg)`}
-      ], {duration: reduced ? 1 : 3300, easing: 'cubic-bezier(.12,.75,.19,1)', fill: 'forwards'});
-      this.animation = animation;
-      try { await animation.finished; } catch (_) { return; }
-      this.rotation = end % 360;
-      this.canvas.style.transform = `rotate(${this.rotation}deg)`;
-      animation.cancel();
-      onLand(player);
-      this.revealTimer = setTimeout(()=>{
-        this.spinning = false;
-        onLand(player, true);
-      }, reduced ? 250 : 1000);
+      const duration = reduced ? 1 : 7000 + Math.random() * 1200;
+      const began = performance.now();
+      let lastSlice = Math.floor(start / slice);
+      this.token = {};
+      const token = this.token;
+
+      await new Promise(resolve=>{
+        const frame = now=>{
+          if(token !== this.token) return resolve(false);
+          const t = Math.min(1, (now - began) / duration);
+          const deg = start + (end - start) * easeOut(t);
+          this.canvas.style.transform = `rotate(${deg}deg)`;
+          const current = Math.floor((deg + slice / 2) / slice);
+          if(current !== lastSlice && this.pointer && !reduced){
+            lastSlice = current;
+            this.pointer.classList.remove('tick');
+            void this.pointer.offsetWidth;
+            this.pointer.classList.add('tick');
+          }
+          if(t < 1) this.raf = requestAnimationFrame(frame);
+          else resolve(true);
+        };
+        this.raf = requestAnimationFrame(frame);
+      }).then(done=>{
+        if(!done) return;
+        this.rotation = end % 360;
+        this.canvas.style.transform = `rotate(${this.rotation}deg)`;
+        this.winner = index;
+        this.render();
+        this.frame.classList.add('landed');
+        onLand(player);
+        this.revealTimer = setTimeout(()=>{
+          this.spinning = false;
+          this.frame.classList.remove('landed');
+          this.winner = -1;
+          this.render();
+          onLand(player, true);
+        }, reduced ? 250 : 1600);
+      });
     }
 
     cancel(){
-      this.animation?.cancel();
+      this.token = null;
+      cancelAnimationFrame(this.raf);
       clearTimeout(this.revealTimer);
       this.spinning = false;
-      this.rotation = 0;
-      this.canvas.style.transform = '';
+      this.frame.classList.remove('landed');
+      if(this.winner >= 0){ this.winner = -1; this.render(); }
     }
   };
 })();

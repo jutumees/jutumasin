@@ -357,8 +357,7 @@ window.JUTUMASIN_LOCALES.en = {
       {"id":"party-dare-053","title":"Truth or Dare","desc":"What’s the boldest thing you’ve done to get someone’s attention?","foot":"• party game","dare":"Teach two willing players a dance move and perform it together."},
       {"id":"party-dare-054","title":"Truth or Dare","desc":"What’s the most public place where you’ve touched a partner in a suggestive way?","foot":"• party game","dare":"Wear your belt or scarf like a pageant sash and take one victory lap around the room."},
       {"id":"party-dare-055","title":"Truth or Dare","desc":"What’s your worst hangover story?","foot":"• party game","dare":"Have a willing player put one hand behind their back. Invent a secret handshake with your free hands and perform it twice."},
-      {"id":"party-dare-056","title":"Truth or Dare","desc":"How many exes do you still have photos of on your phone?","foot":"• party game","dare":"Draw a big pair of lips on a napkin, sign it and sneak it onto a willing player’s seat."},
-      {"id":"party-dare-057","title":"Truth or Dare","desc":"Are you usually quiet or loud in bed?","foot":"• party game","dare":"Cover one eye with your jacket like a pirate patch and keep it there until the end of the next turn."},
+      {"id":"party-dare-056","title":"Truth or Dare","desc":"How many exes do you still have photos of on your phone?","foot":"• party game","dare":"Unhook a willing player’s bra or undo their belt using only one hand."},
       {"id":"party-dare-058","title":"Truth or Dare","desc":"When did someone last make you blush, and how?","foot":"• party game","dare":"Ask a willing player if you can comb or style their hair. Give them a ten-second makeover."},
       {"id":"party-dare-059","title":"Truth or Dare","desc":"Have you ever been in an on-again, off-again relationship?","foot":"• party game","dare":"Sit back-to-back with a willing player and clap in rhythm. Get three claps in sync."},
       {"id":"party-dare-060","title":"Truth or Dare","desc":"69—more “no thanks” or “yes please”?","foot":"• party game","dare":"Write a real note of exactly three words to a willing player. Fold it and hand it over."},
@@ -427,7 +426,7 @@ window.JUTUMASIN_LOCALES.en = {
       {"id":"party-dare-only-071","title":"Dare","desc":"Ask willing players to make an arch with their arms. Walk through it like you’re arriving at your own wedding.","foot":"• party game"},
       {"id":"party-dare-only-072","title":"Dare","desc":"Stand up and offer a willing player your hand. If they take it, give them one dance-floor twirl.","foot":"• party game"},
       {"id":"party-dare-only-073","title":"Dare","desc":"Wear one of your own accessories in the wrong place. Keep it there until somebody spots it or two turns pass.","foot":"• party game"},
-      {"id":"party-dare-only-074","title":"Dare","desc":"Give a napkin three careful kisses and leave it as a little surprise on your seat until the round ends.","foot":"• party game"},
+      {"id":"party-dare-only-074","title":"Dare","desc":"Lick chocolate or honey off a willing player’s fingers.","foot":"• party game"},
     ],
     "PartyEveryone": [
       {"id":"party-everyone-001","title":"Everyone Talks","desc":"Everyone names one thing that makes their head spin on a date and one thing that brings them back down to earth.","foot":"• party game"},

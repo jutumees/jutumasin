@@ -22,6 +22,7 @@ let adRequest = 0;
 let adActive = false;
 let webBreakActive = false;
 const SAVE_KEY = 'jutumasin.v2';
+const RETIRED_CARDS = new Set(['party-dare-057', 'party-dare-only-057']);
 
 const State = {
   deckKey: null,
@@ -236,7 +237,7 @@ function needsPlayer(){
 
 function refreshWheelStatus(){
   el.wheelStatus.classList.toggle('winner', Boolean(wheelWinner));
-  el.wheelStatus.textContent = wheelWinner || t(wheel.spinning ? 'wheelSpinning' : 'wheelReady');
+  el.wheelStatus.textContent = wheelWinner;
 }
 
 function openPlayerSetup(deckKey, resume = false){
@@ -838,6 +839,8 @@ function restoreGame(){
     State.noRepeat = s.noRepeat === true;
     if(['party', 'date'].includes(s.viewMode)) State.viewMode = s.viewMode;
     State.cards.forEach(I18n.migrate);
+    // Deleted cards never come up again in a saved game.
+    State.cards = State.cards.filter((card, i) => i < State.index || !RETIRED_CARDS.has(card.id));
     for(const store of [State.histories, State.bests]) {
       for(const key of Object.keys(store)){
         store[key] = store[key].filter(entry=>{

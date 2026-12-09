@@ -923,3 +923,11 @@ body[data-deck="Party"] .starBtn{ border-color:rgba(110,175,255,.45); color:#9cc
 
 /* No entrance animation on swipe cards: a swiped-in card must stay solid (prevents dark flicker). */
 .swipeCard .inner > *,.swipeCard .cardPlayer{ animation:none !important; }
+/* Screens only fade (no slide), so nothing is briefly pushed under the bottom bar. */
+@keyframes screen-fade{ from{ opacity:0 } to{ opacity:1 } }
+.screen.active,.wheelPanel:not([hidden]){ animation-name:screen-fade; }
+/* Hover never touches the hearts animation (changing it mid-run made them jump). */
+.dateTile::before,.dateTile:hover::before,.dateTile:active::before{ animation-duration:38s; }
+.partyTile::before,.partyTile:hover::before,.partyTile:active::before{ animation-duration:46s; }
+.choice.big,.choice.big:hover,.choice.big:active{ animation:none; }
+#menuGrid .choice.big{ animation:rise-in .46s var(--ease-out) both; }

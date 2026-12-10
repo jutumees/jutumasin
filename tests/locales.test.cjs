@@ -69,3 +69,16 @@ test('every UI translation referenced by HTML or scripts exists in both catalogs
   for (const key of keys) assert(locale.ui[key]?.trim(), lang + '.' + key);
  }
 });
+
+test('Party truths stay spicy and removed prompts are absent from active decks', () => {
+ for (const locale of [et,en]) {
+  const truths = locale.decks.PartyTruth;
+  assert.equal(truths.length,76);
+  const oldTruths = /pohmaka|eksi pilte|punastama|kohtingurakenduse kogemus|avarepliiki|hangover|photos of your ex|blush|dating app experience|opening line/i;
+  assert(truths.every(card => !oldTruths.test(card.desc)));
+  const allDares = [...locale.decks.PartyDare.map(card => card.dare), ...locale.decks.PartyDareOnly.map(card => card.desc)];
+  const removed = /arva suudluse järgi|guess who kissed you|seljad vastamisi istudes|back-to-back with a willing player and clap|Lakku soovija sõrmedelt|Lick chocolate or honey off|Saada eksile „Ma igatsen sind”|Text an ex “I miss you”|Masseeri soovija reisi|Massage a willing player’s thighs|Lase kõrval istujal sinu galeriis|Let the person next to you scroll through your gallery|Lama põrandal|Mõtle välja enda käiguks poos|Tee üks kiire tiir ümber toa|Lase soovijal sind üks minut|Lie on the floor|Strike a pose and hold|Take a lap around the room holding a pillow|Let a willing player touch you over your clothes/i;
+  assert(allDares.every(dare => !removed.test(dare)));
+ }
+ assert(!et.decks.PartyDare.some(card => /\bkink\b/i.test(card.desc)));
+});

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
-const root=path.resolve(__dirname,'../web');
+const root=path.resolve(__dirname,'../../web');
 const server=http.createServer((req,res)=>{
  const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
  if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
@@ -104,7 +104,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#bestDeck .desc').textContent(),'Start a game and swipe up to add favourites.');
   await page.evaluate(()=>{State.histories.Party=[];openList('history','Party');});
   assert.equal(await page.locator('#historyDeck .desc').textContent(),'Start a game and swipe through some cards.');
-  fs.mkdirSync(path.join(root,'../test-results'),{recursive:true});
+  fs.mkdirSync(path.join(root,'../dev/test-results'),{recursive:true});
   for(const [width,height] of [[1440,900],[393,780],[320,568],[780,393]]){
    await page.setViewportSize({width,height});
    for(const lang of ['en','et']){
@@ -115,7 +115,7 @@ const server=http.createServer((req,res)=>{
     await page.locator('#aboutBtn').click();
     assert(await page.locator('#aboutScreen').isVisible());
     await page.locator('#btnMenu').click();
-    await page.screenshot({path:path.join(root,`../test-results/language-${lang}-${width}.png`)});
+    await page.screenshot({path:path.join(root,`../dev/test-results/language-${lang}-${width}.png`)});
    }
   }
   // Disabled storage must not prevent selecting English.

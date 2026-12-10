@@ -17,9 +17,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: dev/package-lock.json
       - run: npm ci
+        working-directory: dev
       - run: google-chrome --version
       - run: npm test
+        working-directory: dev
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

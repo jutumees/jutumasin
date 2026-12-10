@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 try {
-    $codeRoot = Split-Path -Parent $PSScriptRoot
+    $codeRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     $workspace = Split-Path -Parent $codeRoot
     $toolRoot = Join-Path $workspace 'tools'
     $releaseRoot = Join-Path $workspace 'releases'

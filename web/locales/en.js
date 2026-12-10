@@ -1,4 +1,4 @@
-// English UI text. Keys must match in et.js and en.js. Cards live in ../../cards/*.txt.
+// English UI text. Keys must match in et.js and en.js. Cards live in the deck .txt files in the repository root.
 window.JUTUMASIN_LOCALES = window.JUTUMASIN_LOCALES || {};
 window.JUTUMASIN_LOCALES.en = {
   ui: {

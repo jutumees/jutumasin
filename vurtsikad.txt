@@ -1,0 +1,60 @@
+# Vürtsikad
+# Üks rida = üks kaart. Tegevuse kaardi ette kirjuta "Tegevus:".
+# Read, mis algavad märgiga #, jäetakse vahele.
+
+Tegevus: Sosista mulle kõrva seksikalt ühe pesuvahendi nimi.
+Tegevus: Kas sina oled kunagi kellegilt maasika saanud või kellelegi maasika teinud?
+Mis on su kõige julgemalt saadetud sõnum?
+Mis on su lemmik viis flirtida?
+Kas sa oled pigem dominante või passivne voodis?
+3 kohta kus sa sooviks seksida mis ei ole voodis?
+Mis sa voodis kindlasti ei teeks?
+Mis sa ei ole veel kellegagi voodis teinud aga tahaks?
+Mis on su salajane turn-on?
+Parim aeg päeval seksiks?
+Mis on lihtne kompliment mida sa tihti kuulda tahaks?
+Kas sa naeraksid või punastaksid kui su otsingute ajalugu nähtavaks teha?
+Kust sulle meeldib ,et sind puudutatakse?
+Tegevus: Vaadake üksteise silma kuni üks pilgutab
+Kas naudid rohkem algatamist või meeldib kui teine algatab?
+Kas sulle meeldib sosistamine?
+Mis on su lemmik poos voodis?
+Kas eelistad omavahel tegutseda hämaras või valges?
+Mis riietus on sinu meelest eriti atraktiivne?
+Tegevus: See kes ette loeb saab käe panna teise reiele.
+Mis on asi, mida sa kunagi voodis ei teeks, aga mis tundub erutav?
+Kas sulle meeldib kiuslik flirt?
+Mis paneb sind partneri juures sulama?
+Kas sulle meeldib, kui partner juhib?
+Kas tekstis flirtimine meeldib?
+Mis teeb su enesekindlaks?
+Kas sulle meeldib rollimäng?
+Kui me tahaks midagi seksuaalset teha aga seksida ei saa. Mida me teeks?
+Kas eelistad vaikust või muusikat?
+Mis on su lemmik koht kahekesi olla?
+Kas naudid pikalt silmsidet?
+Mis on su lemmik eelmäng?
+Kas sind on kunagi kinni seotud?
+Kas naudid aeglast lähenemist või tahaksid vahele jätta?
+
+# ----- Need kaardid lisas AI 9.12.2026 (pakk pidi olema 50 kaarti). Kustuta, mis ei meeldi. -----
+Mis on kõige väiksem liigutus, mis paneb sind tahtma kellelegi lähemale nihkuda?
+Millal mõjub suudlus sinu jaoks paremini kui kompliment?
+Millest sa aru saad, et pilk on juba flirt?
+Mis teeb hommikusest suudlusest hea suudluse?
+Milline muusika muudab toa sinu jaoks kohe intiimsemaks?
+Mis on sinu arvates kõige alahinnatum viis partnerile märku anda, et tahad tema lähedust?
+Milline täiesti süütu sõnapaar kõlab sinu meelest eriti vallatult?
+Kumb mõjub sulle rohkem, ootamatu kallistus või kaua oodatud suudlus?
+Millest su partner aru saab, et sul on täna tuju flirtida?
+Milline lõhn muudab inimese sinu jaoks eriti meeldejäävaks?
+Millal muutub mänguline väljakutse sinu jaoks flirtimiseks?
+Kumb tekitab rohkem elevust, kui kaaslane planeerib terve õhtu või kui kumbki ei tea, kuidas see lõpeb?
+Millist riideeset tahaksid, et su kaaslane järgmisele kohtingule kannaks?
+Milline tahaksid, et oleks teie esimene ühine aeglane tants?
+Milline oleks flirtiv märguanne, millest saaksite seltskonnas aru ainult teie kaks?
+Mis on kõige kuumem kompliment, mis pole üldse seotud välimusega?
+Mis sulle rohkem mõjub, aeglane ootus või spontaanne esimene samm?
+Mida tahaksid järgmine kord koos proovida, mis oleks korraga veidi julge ja mõnus?
+Kuidas eelistad, et sulle antakse märku soovist teineteist suudelda?
+Mis teeks võõras linnas peetud kohtingu sinu jaoks eriti meeldejäävaks?

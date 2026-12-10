@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.resolve(__dirname, '../web');
+const root = path.resolve(__dirname, '../../web');
 const server = http.createServer((req, res) => {
   const file = path.resolve(root, '.' + new URL(req.url, 'http://localhost').pathname);
   if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
@@ -122,7 +122,7 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(requests.at(-1).allowed_mentions, {parse:[]});
     await nickname.fill('Kaardisõber');
     await page.locator('#ideaSend').scrollIntoViewIfNeeded();
-    await page.screenshot({path:path.join(root,'../test-results/card-idea-mobile.png'),fullPage:true});
+    await page.screenshot({path:path.join(root,'../dev/test-results/card-idea-mobile.png'),fullPage:true});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
     console.log('Card idea: validation, Unicode limit, safe JSON, cooldown, duplicate prevention, errors and translations passed.');

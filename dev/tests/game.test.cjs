@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.resolve(__dirname, '../web');
+const root = path.resolve(__dirname, '../../web');
 const server = http.createServer((req,res) => {
   const file = path.join(root, new URL(req.url, 'http://localhost').pathname);
   if(!file.startsWith(root + path.sep)){res.writeHead(403).end();return;}
@@ -112,10 +112,10 @@ const server = http.createServer((req,res) => {
     assert.equal(await card.locator('.title').textContent(),'Dare');
     assert.equal(await card.locator('.desc').textContent(),await page.evaluate(()=>I18n.cardText(State.cards[0]).dare));
     await page.locator('#languageToggle').click();
-    await page.screenshot({path:path.join(root,'..','test-results','phone.png')});
+    await page.screenshot({path:path.join(root,'..','dev','test-results','phone.png')});
     await page.setViewportSize({width:780,height:393});
     assert.equal(await page.locator('#btnNext').isVisible(),true);
-    await page.screenshot({path:path.join(root,'..','test-results','landscape.png')});
+    await page.screenshot({path:path.join(root,'..','dev','test-results','landscape.png')});
     await page.locator('#btnMenu').click();
     await party.getByRole('button',{name:/Tegu või tegu/}).click();
     assert.deepEqual(await page.locator('#playerList .playerName').allTextContents(),['Mari','Jüri','Liis']);

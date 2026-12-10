@@ -55,7 +55,7 @@ android {
 }
 
 tasks.register('buildCards', Exec) {
-    workingDir rootProject.file('..')
+    workingDir rootProject.file('../dev')
     commandLine 'node', 'scripts/cards.cjs'
 }
 
@@ -69,7 +69,7 @@ tasks.register('syncGameAssets', Sync) {
 tasks.named('preBuild').configure { dependsOn 'syncGameAssets' }
 
 tasks.register('verifyWebGame', Exec) {
-    workingDir rootProject.file('..')
+    workingDir rootProject.file('../dev')
     commandLine System.getProperty('os.name').startsWith('Windows') ? ['cmd', '/c', 'npm', 'test'] : ['npm', 'test']
 }
 tasks.matching { it.name == 'preReleaseBuild' }.configureEach { dependsOn 'verifyWebGame' }

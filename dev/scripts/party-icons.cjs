@@ -41,7 +41,7 @@ const icons = {
 
 (async () => {
   for (const [name, svg] of Object.entries(icons)) {
-    const out = path.join(__dirname, '..', 'web', 'assets', name + '.png');
+    const out = path.join(__dirname, '..', '..', 'web', 'assets', name + '.png');
     await sharp(Buffer.from(svg)).png().toFile(out);
     console.log('wrote', out);
   }

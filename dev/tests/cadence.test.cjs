@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const AdCadence = require('../web/ad-cadence.js');
+const AdCadence = require('../../web/ad-cadence.js');
 test('ads alternate after 3 and 4 new question cards', () => {
   const cadence = new AdCadence();
   const ads = [];

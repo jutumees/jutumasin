@@ -1,0 +1,57 @@
+# Paaridele
+# Üks rida = üks kaart. Tegevuse kaardi ette kirjuta "Tegevus:".
+# Read, mis algavad märgiga #, jäetakse vahele.
+
+Kuidas sa tead, et mul on halb päev olnud?
+Millise harjumuse, tegevuse või ütluse oled minult omandanud?
+Mis aitab sul pärast tüli uuesti lähedust tunda?
+Kas igapäevane hommikust ja head ööd tundub sulle armas või pigem üleliigne?
+Kas sa oled kiitnud midagi oma sõbrale oma paarilisest?
+Mis teemal sul on kõige raskem teist inimest usaldada?
+Mida sa viimati kartsid teha, aga tegid siiski ära?
+Kumb on sinu arvates halvem juht?
+Millist üritust või tähtpäeva sa igal juhul tähistad?
+Mis sa arvad teeb meie suhet tugevaks?
+Mis on tegevus, millega sulle varem meeldis tegeleda, kuid enam mitte?
+Kuidas lahendame tülisid?
+Mis on meie ühine nõrkus?
+Mis teeb meid heaks tiimiks?
+Kuidas sa tahad, et sulle hoolivust näidatakse?
+Milline on sinu ühise reisi unistus?
+Kuidas sa soovid, et me koos kvaliteetaega veedaks?
+Mis on asi, mida sa tahaksid suhtes teadlikumalt teha?
+Kuidas jagame kohustusi?
+Mis sind rahustab?
+Mis on meie ühine hobi?
+Mis on su väärtused?
+Kuidas su eks sind kirjeldaks?
+Kirjelda midagi, mis sind praegu sinu elus elevile ajab?
+Millised kolm oskust sa valiksid, kui saaksid need kohe selgeks õppida?
+Kui sa saaksid näha 10 aastat tulevikku, mida sa esimesena uuriksid?
+Kuidas mina saan sinu eesmärkide saavutamisele kaasa aidata?
+Mis on kaks asja sinu bucket listist?
+Kas sul traditsioone?
+Mis on sinu mõni naljakas kiiks?
+Kui sul oleks miljon eurot, mille peaksid kohe ära kulutama, mida sa sellega teeksid?
+
+# ----- Need kaardid lisas AI 9.12.2026 (pakk pidi olema 50 kaarti). Kustuta, mis ei meeldi. -----
+Milline meie väikestest rituaalidest teeb su päeva paremaks?
+Mida sa tahaksid, et tähistaksime sagedamini?
+Millal on mul õnnestunud sind toetada täpselt nii, nagu sul vaja oli?
+Millise ühise mälestuse tahaksid ühele fotole jäädvustada?
+Mida tahaksid nädalavahetusel koos teha, kui akna taga terve päev sajab?
+Mis on midagi, mida oled minu kõrval iseenda kohta avastanud?
+Milline ühine harjumus oleks meile mõlemale hea, aga nõuaks vähe vaeva?
+Millal sa viimati tundsid, et me oleme eriti hea tiim?
+Kuidas tahaksid, et me pärast väikest tüli uuesti teineteist leiaksime?
+Milline päevahetk võiks meil sagedamini ainult kahele jääda?
+Millise ühise õhtu planeeriksid, kui meil oleks kasutada ainult kümme eurot?
+Mis aitab sul aru saada, et ma kuulan sind päriselt?
+Kuidas muutub sinu soov läheduse järele siis, kui oled stressis?
+Milline oli hetk, mil ma üllatasin sind heas mõttes?
+Mida võiksime teineteiselt julgemini küsida?
+Millist meie ühist nalja mäletad ka aastaid hiljem?
+Millise enda harjumuse üle tahaksid, et ma sind leebemalt tögaksin?
+Kui õpiksime koos ühe uue oskuse, siis mis see oleks?
+Mille pärast tahaksid, et ma sind sagedamini kiidaksin?
+Milline väike üllatus teeks su järgmisel tavalisel päeval rõõmsamaks?

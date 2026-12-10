@@ -931,3 +931,13 @@ body[data-deck="Party"] .starBtn{ border-color:rgba(110,175,255,.45); color:#9cc
 .partyTile::before,.partyTile:hover::before,.partyTile:active::before{ animation-duration:46s; }
 .choice.big,.choice.big:hover,.choice.big:active{ animation:none; }
 #menuGrid .choice.big{ animation:rise-in .46s var(--ease-out) both; }
+
+/* 18+ badge, top left of the header (home page). */
+.headerTop{ grid-template-columns:auto minmax(0,1fr) auto; }
+.ageBadge{
+  display:grid; place-items:center; min-width:56px; height:48px; padding:0 12px; border-radius:14px;
+  font-weight:950; font-size:20px; letter-spacing:.02em; color:#fff;
+  background:linear-gradient(180deg,#ff3b6b,#b3123f); border:2px solid rgba(255,255,255,.75);
+  box-shadow:0 6px 18px rgba(255,40,90,.35); user-select:none; -webkit-user-select:none;
+}
+body:not([data-view="menu"]) .ageBadge{ visibility:hidden; }

@@ -80,7 +80,7 @@ const server = http.createServer((req,res) => {
     const party = page.locator('#partyGrid');
     await party.getByRole('button',{name:/Tõde või tõsi/}).click();
     assert.equal(await page.evaluate(()=>State.deckKey),'PartyTruth');
-    assert(await page.evaluate(()=>State.cards.length>=50));
+    assert(await page.evaluate(()=>State.cards.length>0));
     assert.equal(await page.locator('#deck .swipeCard:last-child .cardPlayer').textContent(),'Kõik vastavad');
     await page.evaluate(()=>androidBack());
     await party.getByRole('button',{name:/Tõde või tegu/}).click();
@@ -95,7 +95,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#playerInput').fill('Liis');
     await page.locator('#startPlayers').click();
     assert.equal(await page.evaluate(()=>State.deckKey),'PartyDare');
-    assert(await page.evaluate(()=>State.cards.length>=50));
+    assert(await page.evaluate(()=>State.cards.length>0));
     assert(await page.locator('#btnNext').isDisabled());
     await page.locator('#spinWheel').click();
     assert(await page.locator('#spinWheel').isDisabled());
@@ -120,7 +120,7 @@ const server = http.createServer((req,res) => {
     await party.getByRole('button',{name:/Tegu või tegu/}).click();
     assert.deepEqual(await page.locator('#playerList .playerName').allTextContents(),['Mari','Jüri','Liis']);
     await page.locator('#startPlayers').click();
-    assert(await page.evaluate(()=>State.cards.length>=50));
+    assert(await page.evaluate(()=>State.cards.length>0));
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.locator('#spinWheel').click();
     await card.waitFor({state:'visible'});

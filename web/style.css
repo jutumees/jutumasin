@@ -941,3 +941,9 @@ body[data-deck="Party"] .starBtn{ border-color:rgba(110,175,255,.45); color:#9cc
   box-shadow:0 6px 18px rgba(255,40,90,.35); user-select:none; -webkit-user-select:none;
 }
 body:not([data-view="menu"]) .ageBadge{ visibility:hidden; }
+/* 18+ badge matches the language button: soft pink pill. */
+.ageBadge{
+  min-width:0; height:auto; min-height:48px; padding:10px 16px; border-radius:999px;
+  font-size:17px; font-weight:900; letter-spacing:.04em; color:var(--text);
+  background:rgba(255,77,166,.12); border:1px solid rgba(255,77,166,.45); box-shadow:none;
+}

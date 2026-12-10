@@ -22,7 +22,7 @@ let adRequest = 0;
 let adActive = false;
 let webBreakActive = false;
 const SAVE_KEY = 'jutumasin.v2';
-const RETIRED_CARDS = new Set(['party-dare-057', 'party-dare-only-057']);
+const RETIRED_CARDS = new Set(['party-dare-057', 'party-dare-only-057', 'party-dare-only-067']);
 
 const State = {
   deckKey: null,

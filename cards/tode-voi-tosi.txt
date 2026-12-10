@@ -1,0 +1,321 @@
+# Tõde või tõsi · Truth or Truth
+#
+# Iga kaart on plokk, mille ees on tühi rida:
+#
+#   [kaardi-id]
+#   et: Eestikeelne tekst
+#   en: English text
+#
+# UUS KAART: kirjuta id asemele [+]. Käsk "npm run cards" annab sellele ise järgmise vaba id.
+# Olemasoleva kaardi id-d ära muuda: selle järgi mäletab mäng lemmikuid ja ajalugu.
+# Kaardi kustutamiseks kustuta kogu plokk.
+# Teistsugune pealkiri ühele kaardile: [kaardi-id] Pealkiri | Title
+# Read, mis algavad märgiga #, on kommentaarid.
+#
+
+title: Tõde või tõsi | Truth or Truth
+foot: • peomäng | • party game
+
+[party-truth-041]
+et: Kui mitut inimest oled ühe õhtu jooksul suudelnud?
+en: What’s the most people you’ve kissed in one night?
+
+[party-truth-042]
+et: Kas oled kunagi maganud kellegagi, kelle nime sa ei teadnud?
+en: Have you ever slept with someone whose name you didn’t know?
+
+[party-truth-043]
+et: Mis on kõige vallatum asi, mida oled avalikus kohas teinud?
+en: What’s the naughtiest thing you’ve done in a public place?
+
+[party-truth-044]
+et: Mis on kõige vallatum sõnum, mis sul praegu telefonis on? Soovi korral loe ette ainult enda kirjutatud osa.
+en: What’s the naughtiest message on your phone right now? If you want to read it aloud, share only the part you wrote.
+
+[party-truth-045]
+et: Kas oled kunagi olnud koos kellegi eksiga, kes praegu siin ruumis on? Nimesid pole vaja.
+en: Have you ever been with the ex of someone in this room? No names needed.
+
+[party-truth-046]
+et: Mida tahaksid voodis proovida, aga pole seni julgenud välja öelda?
+en: What would you like to try in bed but haven’t dared to say out loud?
+
+[party-truth-047]
+et: Kas oled kunagi pulmas kellegagi suudelnud või sealt koos lahkunud?
+en: Have you ever kissed someone at a wedding or left one with them?
+
+[party-truth-048]
+et: Kui hindaksid oma ja partneri voodikeemiat kümnepallisüsteemis, mis hinde annaksid ja miks?
+en: How would you rate the chemistry between you and your partner in bed, from one to ten, and why?
+
+[party-truth-049]
+et: Kelle kohta siin seltskonnas arvad, et ta üllataks voodijuttudega kõige rohkem?
+en: Who in this group do you think would surprise everyone most with their bedroom stories?
+
+[party-truth-050]
+et: Kas oled kunagi saatnud alastipildi valele inimesele? Kuidas olukord lahenes?
+en: Have you ever sent a nude to the wrong person? How did it play out?
+
+[party-truth-051]
+et: Mis on kõige piinlikum kojuminek pärast ühist ööd, mida mäletad?
+en: What’s the most awkward trip home after a night with someone that you can remember?
+
+[party-truth-052]
+et: Lateks, nahk või pesu – mis mõjub sulle kõige ahvatlevamalt?
+en: Latex, leather or lingerie—which do you find most tempting?
+
+[party-truth-053]
+et: Kas oled kunagi tahtnud kedagi rohkem just sellepärast, et ta oli kättesaamatu?
+en: Have you ever wanted someone more because they were unavailable?
+
+[party-truth-054]
+et: Mis on kõige avalikum koht, kus oled partnerit vallatult puudutanud?
+en: What’s the most public place where you’ve touched a partner in a suggestive way?
+
+[party-truth-055]
+et: Kas oled kunagi kellegagi maganud ja seda kohe kahetsenud?
+en: Have you ever hooked up with someone and immediately regretted it?
+
+[party-truth-056]
+et: Kas oled kunagi eiranud ohumärke ainult sellepärast, et teievaheline tõmme oli nii tugev?
+en: Have you ever ignored red flags because the chemistry was too good?
+
+[party-truth-057]
+et: Kas oled voodis pigem vaikne või häälekas?
+en: Are you usually quiet or loud in bed?
+
+[party-truth-058]
+et: Kas oled kunagi tundnud tõmmet kellegi vastu, kelle suhtes see sind ennast üllatas?
+en: Have you ever been attracted to someone who surprised you?
+
+[party-truth-059]
+et: Kas oled kunagi naasnud kellegi juurde, kellega lubasid suhte lõpetada?
+en: Have you ever gone back to someone you swore you were done with?
+
+[party-truth-060]
+et: 69 – kas pigem „ei, aitäh” või „jah, palun”?
+en: 69—more “no thanks” or “yes please”?
+
+[party-truth-061]
+et: Kas oled kunagi läinud kohtingule, teades, et mõtled tegelikult kellelegi teisele?
+en: Have you ever gone on a date while thinking about someone else?
+
+[party-truth-062]
+et: Kas oled kunagi flirtimisega mõnest olukorrast välja pääsenud?
+en: Have you ever flirted your way out of a situation?
+
+[party-truth-063]
+et: Kas oled kunagi alasti ujumas käinud? Kuidas see juhtus?
+en: Have you ever been skinny-dipping? How did it happen?
+
+[party-truth-064]
+et: Kas oled kunagi kogemata peale sattunud, kui keegi seksis? Kuidas reageerisid?
+en: Have you ever accidentally walked in on someone having sex? How did you react?
+
+[party-truth-065]
+et: Kas oled kunagi autos seksinud? Mis sellest õhtust kõige rohkem meelde jäi?
+en: Have you ever had sex in a car? What do you remember most about that night?
+
+[party-truth-066]
+et: Mis on kõige veidram hüüdnimi, mida sulle voodis öeldud on?
+en: What’s the weirdest thing anyone has ever called you in bed?
+
+[party-truth-101]
+et: Mis on kõige hullem koht, kus oled seksinud?
+en: What’s the wildest place you’ve ever had sex?
+
+[party-truth-102]
+et: Mitme inimesega oled oma elu jooksul maganud?
+en: How many people have you slept with?
+
+[party-truth-103]
+et: Mis on sinu kõige suurem salajane fantaasia?
+en: What’s your biggest secret fantasy?
+
+[party-truth-104]
+et: Kas oled kunagi seksinud kellegagi, kellega ei oleks tohtinud?
+en: Have you ever had sex with someone you really shouldn’t have?
+
+[party-truth-105]
+et: Kas oled kunagi orgasmi teeselnud? Kellega?
+en: Have you ever faked an orgasm? With whom?
+
+[party-truth-106]
+et: Kellega siin ruumis läheksid kõige pigem voodisse?
+en: Who in this room would you most likely go to bed with?
+
+[party-truth-107]
+et: Mis on kõige perversem asi, mida oled voodis teinud?
+en: What’s the kinkiest thing you’ve ever done in bed?
+
+[party-truth-108]
+et: Kas oled kunagi seksivideot filminud või pilte teinud?
+en: Have you ever filmed a sex tape or taken explicit photos?
+
+[party-truth-109]
+et: Mis on sinu lemmikpoos?
+en: What’s your favourite position?
+
+[party-truth-110]
+et: Kas oled kunagi kolmekesi olnud või tahaksid proovida?
+en: Have you ever had a threesome, or would you want to?
+
+[party-truth-111]
+et: Mis on kõige lühem aeg kohtumisest seksini, mis sul olnud on?
+en: What’s the shortest time between meeting someone and sleeping with them?
+
+[party-truth-112]
+et: Kas oled kunagi kedagi petnud?
+en: Have you ever cheated on someone?
+
+[party-truth-113]
+et: Mis on kõige piinlikum asi, mis sinuga seksi ajal juhtunud on?
+en: What’s the most embarrassing thing that’s happened to you during sex?
+
+[party-truth-114]
+et: Kas sulle meeldib pigem domineerida või alluda?
+en: Do you prefer to dominate or be dominated?
+
+[party-truth-115]
+et: Kas oled kunagi sekslelusid kasutanud? Milliseid?
+en: Have you ever used sex toys? Which ones?
+
+[party-truth-116]
+et: Kas oled kunagi kellegi ees masturbeerinud?
+en: Have you ever masturbated in front of someone?
+
+[party-truth-117]
+et: Millal sa viimati masturbeerisid?
+en: When did you last masturbate?
+
+[party-truth-118]
+et: Kas oled kunagi seksinud kellegagi oma töökohalt?
+en: Have you ever hooked up with someone from work?
+
+[party-truth-119]
+et: Kes siin ruumis on sinu arvates voodis kõige parem?
+en: Who here do you think is the best in bed?
+
+[party-truth-120]
+et: Milline kehaosa on sinu arvates kõige seksikam?
+en: What body part do you find the sexiest?
+
+[party-truth-121]
+et: Kas oled kunagi fantaseerinud sõbra partnerist?
+en: Have you ever fantasised about a friend’s partner?
+
+[party-truth-122]
+et: Kas oled kunagi kellegi teise nime seksi ajal öelnud?
+en: Have you ever said the wrong name during sex?
+
+[party-truth-123]
+et: Mis on kõige räigem sõnum, mida oled kunagi saatnud?
+en: What’s the dirtiest text you’ve ever sent?
+
+[party-truth-124]
+et: Kas oled kunagi kellegagi seksinud avalikus kohas, kus võis keegi näha?
+en: Have you had sex somewhere you could have been seen?
+
+[party-truth-125]
+et: Kas oled kunagi seksinud kellegagi, kes oli sinust üle kümne aasta vanem või noorem?
+en: Have you slept with someone more than ten years older or younger?
+
+[party-truth-126]
+et: Millist pornot sa vaatad? Ole aus.
+en: What kind of porn do you watch? Be honest.
+
+[party-truth-127]
+et: Kas oled kunagi ühe ööga kahe erineva inimesega olnud?
+en: Have you ever been with two different people in one night?
+
+[party-truth-128]
+et: Mida sa kõige rohkem tahad, et partner sulle voodis teeks?
+en: What do you most want a partner to do to you in bed?
+
+[party-truth-129]
+et: Kas oled kunagi alastipilte saanud kelleltki, kes on siin ruumis?
+en: Have you ever received nudes from someone in this room?
+
+[party-truth-130]
+et: Kui kaua kestis su kõige pikem seks?
+en: What’s the longest session you’ve ever had?
+
+[party-truth-131]
+et: Kas oled kunagi lasknud end kinni siduda või kedagi sidunud?
+en: Have you ever been tied up or tied someone up?
+
+[party-truth-132]
+et: Mis on kõige halvem seks, mis sul kunagi olnud on? Miks?
+en: What was the worst sex you’ve ever had, and why?
+
+[party-truth-133]
+et: Mis on kõige parem seks, mis sul kunagi olnud on? Kirjelda.
+en: What was the best sex you’ve ever had? Describe it.
+
+[party-truth-134]
+et: Kas oled kunagi eksiga uuesti maganud pärast lahkuminekut?
+en: Have you ever slept with an ex after breaking up?
+
+[party-truth-135]
+et: Mis riietus või kostüüm erutab sind kõige rohkem?
+en: What outfit or costume turns you on the most?
+
+[party-truth-136]
+et: Kas oled kunagi sõbraga maganud ja hiljem kahetsenud?
+en: Have you ever slept with a friend and regretted it?
+
+[party-truth-137]
+et: Kellega siin ruumis suudleksid praegu, kui keegi teada ei saaks?
+en: Who here would you kiss right now if no one would ever find out?
+
+[party-truth-138]
+et: Kas oled kunagi seksinud vanemate kodus, kui nad olid kodus?
+en: Have you ever had sex at your parents’ place while they were home?
+
+[party-truth-139]
+et: Mis on kõige julgem asi, mida oled voodis partnerilt palunud?
+en: What’s the boldest thing you’ve asked a partner for in bed?
+
+[party-truth-140]
+et: Kas eelistad tuled põlema või kustu?
+en: Lights on or lights off?
+
+[party-truth-141]
+et: Kas oled kunagi kohtingurakendusest kellegagi sama õhtu voodisse läinud?
+en: Have you ever gone home with a dating app match on the first night?
+
+[party-truth-142]
+et: Mida sa kunagi voodis ei teeks?
+en: What would you never do in bed?
+
+[party-truth-143]
+et: Kas oled kunagi seksi ajal kellelegi teisele mõelnud?
+en: Have you ever thought about someone else during sex?
+
+[party-truth-144]
+et: Kus oled kõige ebamugavamas kohas seksinud?
+en: What’s the most uncomfortable place you’ve had sex?
+
+[party-truth-145]
+et: Kas oled kunagi kellelegi alastipildi saatnud? Kas ta küsis?
+en: Have you ever sent a nude? Did they ask for it?
+
+[party-truth-146]
+et: Mitu korda ühe päevaga on sinu rekord?
+en: What’s your record for how many times in one day?
+
+[party-truth-147]
+et: Kas oled kunagi seksinud vannis, duššis või basseinis?
+en: Have you ever had sex in the shower, bath or a pool?
+
+[party-truth-148]
+et: Mis on esimene asi, mida märkad, kui keegi sulle seksuaalselt meeldib?
+en: What’s the first thing you notice when you’re attracted to someone?
+
+[party-truth-149]
+et: Kas oled kunagi lasknud kellelgi oma kehalt shoti juua või toitu süüa?
+en: Have you ever done body shots or let someone eat food off you?
+
+[party-truth-150]
+et: Kellega siin ruumis oleks sinu arvates kõige metsikum öö?
+en: Who here do you think would give you the wildest night?

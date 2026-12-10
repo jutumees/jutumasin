@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '../web');
 for (const file of ['index.html', 'privacy.html']) {
   const target = path.join(root, file);
   const original = fs.readFileSync(target, 'utf8');

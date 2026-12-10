@@ -5,7 +5,7 @@ def signing = new Properties()
 if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
 
 // The website and Android package share the same explicit release identity.
-def versionSource = rootProject.file('../version.js').getText('UTF-8').trim()
+def versionSource = rootProject.file('../web/version.js').getText('UTF-8').trim()
 def versionMatch = versionSource =~ /(?s)^window\.APP_VERSION\s*=\s*(\{.*\});$/
 if (!versionMatch.matches()) throw new GradleException('version.js must assign a JSON object to window.APP_VERSION')
 def releaseVersion = new groovy.json.JsonSlurper().parseText(versionMatch.group(1))
@@ -54,9 +54,15 @@ android {
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/gameAssets')
 }
 
+tasks.register('buildCards', Exec) {
+    workingDir rootProject.file('..')
+    commandLine 'node', 'scripts/cards.cjs'
+}
+
 tasks.register('syncGameAssets', Sync) {
-    from('../..') {
-        include 'privacy.html', 'privacy.css', 'index.html', 'style.css', 'game.js', 'party-wheel.js', 'card-idea.js', 'decks.js', 'ad-cadence.js', 'version.js', 'i18n.js', 'web-ads.js', 'app-ads.txt', 'locales/**', 'assets/**'
+    dependsOn 'buildCards'
+    from('../../web') {
+        include 'privacy.html', 'privacy.css', 'index.html', 'style.css', 'game.js', 'party-wheel.js', 'card-idea.js', 'cards.js', 'decks.js', 'ad-cadence.js', 'version.js', 'i18n.js', 'web-ads.js', 'app-ads.txt', 'locales/**', 'assets/**'
     }
     into layout.buildDirectory.dir('generated/gameAssets')
 }

@@ -1,0 +1,469 @@
+# Tõde või tegu · Truth or Dare
+#
+# Iga kaart on plokk, mille ees on tühi rida:
+#
+#   [kaardi-id]
+#   et: Eestikeelne tekst
+#   en: English text
+#
+# UUS KAART: kirjuta id asemele [+]. Käsk "npm run cards" annab sellele ise järgmise vaba id.
+# Olemasoleva kaardi id-d ära muuda: selle järgi mäletab mäng lemmikuid ja ajalugu.
+# Kaardi kustutamiseks kustuta kogu plokk.
+# Teistsugune pealkiri ühele kaardile: [kaardi-id] Pealkiri | Title
+# Read, mis algavad märgiga #, on kommentaarid.
+#
+# Selles failis on igal kaardil küsimus (et/en) ja tegu (tegu/dare).
+#
+
+title: Tõde või tegu | Truth or Dare
+foot: • peomäng | • party game
+
+[party-dare-041]
+et: Kui mitut inimest oled ühe õhtu jooksul suudelnud?
+en: What’s the most people you’ve kissed in one night?
+tegu: Tee nii veenev ja dramaatiline orgasmihääl, et su sõbrad seda ukse tagant kuuleksid. Mängige seda suletud ruumis.
+dare: Make a dramatic orgasm sound loud enough for friends outside the door to hear. Keep this one in a private room.
+
+[party-dare-042]
+et: Kas oled kunagi maganud kellegagi, kelle nime sa ei teadnud?
+en: Have you ever slept with someone whose name you didn’t know?
+tegu: Näita riietes kümme sekundit oma lemmiksekspoosi.
+dare: Demonstrate your favorite sex position for ten seconds with your clothes on.
+
+[party-dare-043]
+et: Mis on kõige vallatum asi, mida oled avalikus kohas teinud?
+en: What’s the naughtiest thing you’ve done in a public place?
+tegu: Lase teistel valida soovijate seast inimene, kellele teed 30 sekundit sületantsu. Las seltskond valib muusika.
+dare: Let the group pick a willing player for a 30-second lap dance. Let them choose the music.
+
+[party-dare-044]
+et: Mis on kõige vallatum sõnum, mis sul praegu telefonis on? Soovi korral loe ette ainult enda kirjutatud osa.
+en: What’s the naughtiest message on your phone right now? If you want to read it aloud, share only the part you wrote.
+tegu: Saada baklažaaniemoji ühele soovijale siin seltskonnas. Alla kirjuta „Mäng käskis.”
+dare: Send an eggplant emoji to a willing player here. Follow it with “The game made me do it.”
+
+[party-dare-045]
+et: Kas oled kunagi olnud koos kellegi eksiga, kes praegu siin ruumis on? Nimesid pole vaja.
+en: Have you ever been with the ex of someone in this room? No names needed.
+tegu: Küsi enda kõrval istujalt luba, siis nuusuta tema õla juurest ja kirjelda lõhna kolme sõnaga.
+dare: Ask the person next to you first, then smell near their shoulder and describe the scent in three words.
+
+[party-dare-046]
+et: Mida tahaksid voodis proovida, aga pole seni julgenud välja öelda?
+en: What would you like to try in bed but haven’t dared to say out loud?
+tegu: Lase seltskonnal valida soovijate seast üks inimene. Lasku tema ette ühele põlvele ja tee kiire abieluettepanek.
+dare: Let the group pick a volunteer. Get down on one knee and give them a quick marriage proposal.
+
+[party-dare-047]
+et: Kas oled kunagi pulmas kellegagi suudelnud või sealt koos lahkunud?
+en: Have you ever kissed someone at a wedding or left one with them?
+tegu: Jäljenda üht ebanormaalselt valju aevastust. Tee seda küünarnuki sisse.
+dare: Do your most ridiculously loud fake sneeze into your elbow.
+
+[party-dare-048]
+et: Kui hindaksid oma ja partneri voodikeemiat kümnepallisüsteemis, mis hinde annaksid ja miks?
+en: How would you rate the chemistry between you and your partner in bed, from one to ten, and why?
+tegu: Võta endalt üks üleriie, jalanõu või aksessuaar ära järgmise käigu lõpuni.
+dare: Take off one outer layer, shoe or accessory until the end of the next turn.
+
+[party-dare-049]
+et: Kelle kohta siin seltskonnas arvad, et ta üllataks voodijuttudega kõige rohkem?
+en: Who in this group do you think would surprise everyone most with their bedroom stories?
+tegu: Saada siin seltskonnas ühele soovijale vallatu, kuid mänguline sõnum. Hoidke see enda teada.
+dare: Send a cheeky, flirty text to a willing player here. Keep the message between you.
+
+[party-dare-050]
+et: Kas oled kunagi saatnud alastipildi valele inimesele? Kuidas olukord lahenes?
+en: Have you ever sent a nude to the wrong person? How did it play out?
+tegu: Vaata igale soovijale ükshaaval silma ja ütle talle võimalikult tõsiselt „Ma armastan sind.”
+dare: Look each willing player in the eyes one at a time and say “I love you” as seriously as you can.
+
+[party-dare-051]
+et: Mis on kõige piinlikum kojuminek pärast ühist ööd, mida mäletad?
+en: What’s the most awkward trip home after a night with someone that you can remember?
+tegu: Vali soovija ja seiske 15 sekundit otsaesised koos. Proovige mõlemad naeru tagasi hoida.
+dare: Stand forehead-to-forehead with a willing player for 15 seconds. Try to make it without laughing.
+
+[party-dare-052]
+et: Lateks, nahk või pesu – mis mõjub sulle kõige ahvatlevamalt?
+en: Latex, leather or lingerie—which do you find most tempting?
+tegu: Ütle valitud mängija nimi oma kõige flirtivama häälega.
+dare: Say a consenting player's name in your flirtiest voice.
+
+[party-dare-053]
+et: Mis on kõige julgem asi, mida oled kellegi tähelepanu võitmiseks teinud?
+en: What’s the boldest thing you’ve done to get someone’s attention?
+tegu: Õpeta kahele soovijale üks tantsuliigutus ja tehke see kolmekesi korraga läbi.
+dare: Teach two willing players a dance move and perform it together.
+
+[party-dare-054]
+et: Mis on kõige avalikum koht, kus oled partnerit vallatult puudutanud?
+en: What’s the most public place where you’ve touched a partner in a suggestive way?
+tegu: Kanna enda vööd või salli õlal nagu missivõistluse linti ja tee toas üks võidutiir.
+dare: Wear your belt or scarf like a pageant sash and take one victory lap around the room.
+
+[party-dare-055]
+et: Mis on su kõige hullem pohmaka lugu?
+en: What’s your worst hangover story?
+tegu: Lase soovijal panna selja taha üks käsi. Raputage teise käega kätt, kuni mõtlete välja ühise salakäepigistuse, ning tehke see kaks korda läbi.
+dare: Have a willing player put one hand behind their back. Invent a secret handshake with your free hands and perform it twice.
+
+[party-dare-056]
+et: Mitme eksi pilte on sul siiani telefonis?
+en: How many exes do you still have photos of on your phone?
+tegu: Ava viimasena naernud mängija rinnahoidja või vöö ühe käega.
+dare: Unhook the bra or undo the belt of the player who laughed last, using one hand.
+
+[party-dare-058]
+et: Millal keegi sind viimati punastama pani? Kuidas?
+en: When did someone last make you blush, and how?
+tegu: Küsi soovijalt, kas ta laseb sul tema juukseid kammida või sõrmedega sättida. Tee talle kümnesekundiline soeng.
+dare: Ask a willing player if you can comb or style their hair. Give them a ten-second makeover.
+
+[party-dare-059]
+et: Kas oled olnud suhtes, mis läks mitu korda lahku ja jälle kokku?
+en: Have you ever been in an on-again, off-again relationship?
+tegu: Ütle ühele mängijale, kuhu sa tahaksid, et ta sind suudleks.
+dare: Tell another player where you would like them to kiss you.
+
+[party-dare-060]
+et: 69 – kas pigem „ei, aitäh” või „jah, palun”?
+en: 69—more “no thanks” or “yes please”?
+tegu: Kirjuta ühele soovijale päris paberkiri, millel on ainult kolm sõna. Voldi see kokku ja anna talle üle.
+dare: Write a real note of exactly three words to a willing player. Fold it and hand it over.
+
+[party-dare-061]
+et: Mis on su kõige pöörasem kohtingurakenduse kogemus?
+en: What’s your wildest dating app story?
+tegu: Proovi ühe käega ühe minuti jooksul oma jakki või kampsunit pahupidi keerata. Pane see üheks käiguks nii selga.
+dare: Use one hand to turn your jacket or sweater inside out within a minute. Wear it that way for one turn.
+
+[party-dare-062]
+et: Millist avarepliiki julgeksid päriselt kasutada, kui keegi sulle meeldib?
+en: What’s your best pickup line that you’d actually use?
+tegu: Lase soovijal endale 15 sekundiks peegliks tulla. Liigu aeglaselt ja vaadake, kas suudate teineteist sünkroonis jäljendada.
+dare: Mirror a willing player’s movements for 15 seconds. Go slowly and see if you can stay perfectly in sync.
+
+[party-dare-063]
+et: Kas oled kunagi alasti ujumas käinud? Kuidas see juhtus?
+en: Have you ever been skinny-dipping? How did it happen?
+tegu: Vali soovija ja tehke puus puusa kõrval kolm sünkroonset tantsusammu edasi ja kolm tagasi.
+dare: Stand hip-to-hip with a willing player and take three dance steps forward and three backward in sync.
+
+[party-dare-064]
+et: Kas oled kunagi kogemata peale sattunud, kui keegi seksis? Kuidas reageerisid?
+en: Have you ever accidentally walked in on someone having sex? How did you react?
+tegu: Ütle üks flirtiv lause, mille julgeksid kellelegi sõnumiga saata.
+dare: Say a flirty sentence you would confidently send in a text.
+
+[party-dare-065]
+et: Kas oled kunagi autos seksinud? Mis sellest õhtust kõige rohkem meelde jäi?
+en: Have you ever had sex in a car? What do you remember most about that night?
+tegu: Vali endale paariline. Keerutage käevangus kolm korda ja tehke sügav kummardus.
+dare: Choose a partner. Link elbows, turn together three times and take a deep bow.
+
+[party-dare-066]
+et: Mis on kõige veidram hüüdnimi, mida sulle voodis öeldud on?
+en: What’s the weirdest thing anyone has ever called you in bed?
+tegu: Vali üks soovija. Piira kätega kokku väike süda ja asetage mõlemad üks sõrm korraga südame keskele. Hoidke nii kümme sekundit.
+dare: Pick a willing player. Make a heart with your hands and each touch one finger to its center. Hold for ten seconds.
+
+[party-dare-101]
+et: Kas oled kunagi kellegagi esimesel kohtingul maganud?
+en: Have you ever slept with someone on the first date?
+tegu: Suudle soovijat kaelale.
+dare: Kiss a willing player on the neck.
+
+[party-dare-102]
+et: Mis on kõige seksikam asi, mida keegi on sulle kõrva sosistanud?
+en: What’s the sexiest thing anyone has whispered in your ear?
+tegu: Sosista soovija kõrva, mida sa temaga teha tahaksid.
+dare: Whisper in a willing player’s ear what you’d like to do to them.
+
+[party-dare-103]
+et: Kas oled kunagi maganud kellegagi ainult sellepärast, et sul oli igav?
+en: Have you ever slept with someone just because you were bored?
+tegu: Võta seljast üks riideese ja jäta see mängu lõpuni ära.
+dare: Take off one item of clothing and leave it off for the rest of the game.
+
+[party-dare-104]
+et: Mis on kõige räigem koht, kus oled kedagi puudutanud?
+en: What’s the most daring place you’ve touched someone?
+tegu: Tee soovijale 30-sekundiline sületants.
+dare: Give a willing player a 30-second lap dance.
+
+[party-dare-105]
+et: Kas sul on kunagi olnud suhe kahe inimesega korraga?
+en: Have you ever been seeing two people at once?
+tegu: Suudle soovijat 10 sekundit.
+dare: Make out with a willing player for 10 seconds.
+
+[party-dare-106]
+et: Mis on kõige imelikum asi, mis sind erutab?
+en: What’s the weirdest thing that turns you on?
+tegu: Kallista endast paremal ja vasakul istuvat inimest.
+dare: Hug the people sitting to your right and left.
+
+[party-dare-107]
+et: Mitu partnerit on sul olnud viimase aasta jooksul?
+en: How many partners have you had in the past year?
+tegu: Näita kõigile oma viimast flirtivat sõnumit telefonis.
+dare: Show everyone the last flirty message on your phone.
+
+[party-dare-108]
+et: Kas oled kunagi kellegi ees striptiisi teinud?
+en: Have you ever stripped for someone?
+tegu: Tee 20 sekundit seksikat striptiisi tantsu, riided jäävad selga.
+dare: Do a 20-second sexy strip-tease dance — clothes stay on.
+
+[party-dare-109]
+et: Kas oled kunagi seksinud kellegagi, kes oli kellegi teisega suhtes?
+en: Have you ever slept with someone who was in a relationship?
+tegu: Istu soovija sülle järgmiseks kaheks käiguks.
+dare: Sit on a willing player’s lap for the next two turns.
+
+[party-dare-110]
+et: Mis seksuaalset fantaasiat sa pole veel kellelegi avaldanud?
+en: What sexual fantasy have you never shared with anyone?
+tegu: Kirjelda oma viimast seksuaalset fantaasiat täpselt viie sõnaga.
+dare: Describe your latest sexual fantasy in exactly five words.
+
+[party-dare-111]
+et: Kas oled kunagi seksinud lennukis, rongis või autos?
+en: Have you ever had sex on a plane, train or in a car?
+tegu: Imiteeri kõigile oma orgasmi häält.
+dare: Do your best orgasm sound for everyone.
+
+[party-dare-112]
+et: Kes siin ruumis paneb sind kõige rohkem punastama?
+en: Who in this room makes you blush the most?
+tegu: Anna soovijale kirglik suudlus suule.
+dare: Give a willing player a passionate kiss on the lips.
+
+[party-dare-113]
+et: Mis on kõige julgem alastipilt, mida oled saatnud?
+en: What’s the boldest nude you’ve ever sent?
+tegu: Võta endalt hammastega üks aksessuaar või riideese ära.
+dare: Remove one of your own accessories or items of clothing using only your teeth.
+
+[party-dare-114]
+et: Kas sulle meeldib, kui sind voodis kõvasti haaratakse või tõmmatakse juustest?
+en: Do you like being grabbed or having your hair pulled in bed?
+tegu: Lase soovijal sind tagumikule laksata.
+dare: Let a willing player spank you.
+
+[party-dare-115]
+et: Mitu korda oled kõige rohkem ühe ööga tulnud?
+en: What’s the most times you’ve come in one night?
+tegu: Tee soovijaga 15 sekundit kõige seksikamat aeglast tantsu.
+dare: Slow-grind dance with a willing player for 15 seconds.
+
+[party-dare-116]
+et: Kas oled kunagi seksi ajal vahele jäänud?
+en: Have you ever been caught having sex?
+tegu: Suudle soovijat kõhule.
+dare: Kiss a willing player on the stomach.
+
+[party-dare-117]
+et: Kas oled kunagi kellegagi siit ruumist flirtinud sõnumite kaudu?
+en: Have you ever sexted with someone in this room?
+tegu: Saada oma viimasele kontaktile sõnum „Ma mõtlen sinust alasti”.
+dare: Text your most recent contact “I’m thinking about you naked.”
+
+[party-dare-118]
+et: Mida sa kõige rohkem tahaksid voodis proovida?
+en: What do you want to try in bed the most?
+tegu: Kirjelda kõigile detailselt oma parimat seksikogemust.
+dare: Describe your best sexual experience to everyone in detail.
+
+[party-dare-119]
+et: Kas oled kunagi sõbra eksiga maganud?
+en: Have you ever slept with a friend’s ex?
+tegu: Lase soovijal kirjutada su kehale pastakaga üks sõna kohta, mille ta valib.
+dare: Let a willing player write one word on your body wherever they choose.
+
+[party-dare-120]
+et: Kas oled pigem kiire või aeglase seksi fänn?
+en: Are you into it fast and rough or slow and sensual?
+tegu: Masseeri nõus oleva mängija reie ülaosa 30 sekundit.
+dare: Massage a consenting player’s upper thigh for 30 seconds.
+
+[party-dare-121]
+et: Mis on kõige pikem aeg, mil oled seksita olnud?
+en: What’s the longest you’ve gone without sex?
+tegu: Võta särk seljast järgmiseks kolmeks käiguks.
+dare: Take your shirt off for the next three turns.
+
+[party-dare-122]
+et: Kas oled kunagi lasknud end filmida seksi ajal?
+en: Have you ever let someone film you during sex?
+tegu: Näita kõigile oma kõige seksikamat pilti telefonis.
+dare: Show everyone the sexiest photo of yourself on your phone.
+
+[party-dare-123]
+et: Kas oled kunagi rohkem kui ühe inimesega korraga suudelnud?
+en: Have you ever kissed more than one person at the same time?
+tegu: Musita kahte soovijat korraga.
+dare: Kiss two willing players at the same time.
+
+[party-dare-124]
+et: Kellega siin ruumis tahaksid duši all olla?
+en: Who here would you like to shower with?
+tegu: Lase silmad kinni siduda ja ole kinniseotud silmadega kaks mänguringi.
+dare: Get blindfolded and keep the blindfold on for two rounds.
+
+[party-dare-125]
+et: Mis on kõige räigem asi, mida oled kunagi googeldanud?
+en: What’s the filthiest thing you’ve ever googled?
+tegu: Loe kõigile ette oma viimane otsing internetis.
+dare: Read your latest internet search out loud.
+
+[party-dare-126]
+et: Kas oled kunagi kahetsenud kellegagi magamist järgmisel hommikul?
+en: Have you ever woken up regretting who was next to you?
+tegu: Hammusta soovijat õrnalt kõrvanibust.
+dare: Gently bite a willing player’s earlobe.
+
+[party-dare-127]
+et: Mis on sinu kõige tundlikum koht kehal?
+en: What’s the most sensitive spot on your body?
+tegu: Lase soovijal suudelda sinu kõige tundlikumat kohta, kui see on riiete pealt ligipääsetav.
+dare: Let a willing player kiss your most sensitive spot, as long as it’s reachable without undressing.
+
+[party-dare-128]
+et: Kas oled kunagi saanud kelleltki ootamatult alastipildi?
+en: Have you ever received an unexpected nude?
+tegu: Hinga soovijale 20 sekundit õrnalt kaela peale.
+dare: Breathe softly on a willing player’s neck for 20 seconds.
+
+[party-dare-129]
+et: Kas oled kunagi seksinud kellegagi peol teiste juuresolekul toas?
+en: Have you ever had sex at a party with others in the same room?
+tegu: Vaheta ühe soovijaga ülemine riideese.
+dare: Swap tops with a willing player.
+
+[party-dare-130]
+et: Mitme inimesega siin ruumis oled suudelnud?
+en: How many people in this room have you kissed?
+tegu: Suudle iga soovijat siin ruumis põsele.
+dare: Kiss every willing player in the room on the cheek.
+
+[party-dare-131]
+et: Mis on kõige seksikam asi, mida oled kunagi kandnud?
+en: What’s the sexiest thing you’ve ever worn?
+tegu: Kõnni toas ringi nagu striptiisitantsija, kuni lugu lõpeb.
+dare: Strut around the room like a stripper until the song ends.
+
+[party-dare-132]
+et: Kas sulle on kunagi meeldinud samast soost inimene?
+en: Have you ever been attracted to someone of the same sex?
+tegu: Suudle samast soost soovijat.
+dare: Kiss a willing player of the same sex.
+
+[party-dare-133]
+et: Mis on halvim seksiga seotud otsus, mille oled purjus peaga teinud?
+en: What’s the worst sexual decision you made while drunk?
+tegu: Joo shot soovija kehalt.
+dare: Take a body shot off a willing player.
+
+[party-dare-134]
+et: Kas oled kunagi eksile hilisõhtul „kas oled ärkvel?” sõnumi saatnud?
+en: Have you ever sent an ex a “you up?” text?
+tegu: Saada oma vanemale sõnum „Ma armastan sind”.
+dare: Text a parent “I love you.”
+
+[party-dare-135]
+et: Kas oled kunagi tööl või koolis salaja kellegagi seksinud?
+en: Have you ever fooled around at work or school?
+tegu: Pane silmad kinni ja lase soovijal sind ükskõik kuhu suudelda.
+dare: Close your eyes and let a willing player kiss you anywhere they choose.
+
+[party-dare-136]
+et: Mis on kõige ootamatum inimene, kellega oled maganud?
+en: Who’s the most unexpected person you’ve slept with?
+tegu: Ütle iga soovija kohta üks asi, mis neis seksikas on.
+dare: Tell each willing player one thing you find sexy about them.
+
+[party-dare-137]
+et: Kui saaksid ühe öö kellegagi siit ruumist, keda valiksid?
+en: If you could have one night with someone here, who would it be?
+tegu: Vaata soovijale 30 sekundit silma, ilma et naeraksid, ja siis suudle teda.
+dare: Stare into a willing player’s eyes for 30 seconds without laughing, then kiss them.
+
+[party-dare-138]
+et: Kas oled kunagi kellegi alasti nägemise pärast pettunud?
+en: Have you ever been disappointed once someone got naked?
+tegu: Kirjelda oma ideaalset eelmängu.
+dare: Describe your perfect foreplay.
+
+[party-dare-139]
+et: Kas sulle meeldib räigelt rääkida voodis?
+en: Do you like dirty talk in bed?
+tegu: Räägi soovijale 20 sekundit räigelt, nagu oleksite voodis.
+dare: Talk dirty to a willing player for 20 seconds.
+
+[party-dare-140]
+et: Mitu korda nädalas tahaksid ideaalis seksida?
+en: How many times a week would you ideally have sex?
+tegu: Lase soovijal sinu kehal jäätisekuubikuga liikuda 20 sekundit.
+dare: Let a willing player run an ice cube over your body for 20 seconds.
+
+[party-dare-141]
+et: Kas oled kunagi aluspesuta väljas käinud?
+en: Have you ever gone out without underwear?
+tegu: Võta aluspesu ära ja pane see kotti mängu lõpuni.
+dare: Take your underwear off and keep it in a bag until the game ends.
+
+[party-dare-142]
+et: Kas oled kunagi looduses seksinud – metsas, rannas või pargis?
+en: Have you ever had sex outdoors — beach, forest, park?
+tegu: Imiteeri oma lemmikpoosi soovijaga riiete peal 10 sekundit.
+dare: Act out your favourite position with a willing player, fully clothed, for 10 seconds.
+
+[party-dare-143]
+et: Mis on kõige seksikam hääl, mida oled kuulnud?
+en: What’s the sexiest voice you’ve ever heard?
+tegu: Loe sensuaalse häälega ette suvaline sõnum oma telefonist.
+dare: Read a random text from your phone in your sexiest voice.
+
+[party-dare-144]
+et: Kas oled kunagi lasknud kellelgi oma telefonis olevaid alastipilte vaadata?
+en: Have you ever shown someone nudes you received?
+tegu: Ava oma galerii ja näita kõrvalistujale, mis esimesena vastu vaatab.
+dare: Open your photo gallery and show the person next to you what appears first.
+
+[party-dare-145]
+et: Mis on sinu lemmik eelmäng?
+en: What’s your favourite kind of foreplay?
+tegu: Musita soovijat kõikjale näos, välja arvatud huultele.
+dare: Kiss a willing player all over their face except the lips.
+
+[party-dare-146]
+et: Kas oled kunagi valetanud, et kellegagi voodisse saada?
+en: Have you ever lied to get someone into bed?
+tegu: Lase soovijal sind 15 sekundit kõdistada, ilma et liiguksid.
+dare: Let a willing player tickle you for 15 seconds without moving.
+
+[party-dare-147]
+et: Mis on esimene asi, mida pärast seksi teed?
+en: What’s the first thing you do after sex?
+tegu: Näita oma käe peal, milline suudlus sulle meeldib.
+dare: Use your hand to show how you like to be kissed.
+
+[party-dare-148]
+et: Kas oled kunagi armunud kellessegi, kellega olid ainult seksisõbrad?
+en: Have you ever fallen for a friends-with-benefits?
+tegu: Anna soovijale ilma käteta suudlus.
+dare: Give a willing player a hands-free kiss — no hands allowed.
+
+[party-dare-149]
+et: Kellel siin ruumis on sinu arvates kõige seksikam tagumik?
+en: Who here do you think has the sexiest butt?
+tegu: Pigista õrnalt soovija tagumikku.
+dare: Give a willing player’s butt a gentle squeeze.
+
+[party-dare-150]
+et: Mis on kõige riskantsem asi, mida oled seksuaalselt teinud?
+en: What’s the riskiest sexual thing you’ve ever done?
+tegu: Lase grupil sulle valida järgmine tegu ja tee see ära.
+dare: Let the group invent your next dare — and do it.

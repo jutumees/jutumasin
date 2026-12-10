@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const res = path.join(root, 'android/app/src/main/res');
-const logo = path.join(root, 'assets/logo.png');
+const logo = path.join(root, 'web/assets/logo.png');
 async function write(relative, pipeline) {
   const file = path.join(res, relative);
   await fs.mkdir(path.dirname(file), {recursive:true});

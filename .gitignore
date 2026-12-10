@@ -8,3 +8,4 @@ android/signing.properties
 node_modules/
 test-results/
 releases/
+web/cards.js

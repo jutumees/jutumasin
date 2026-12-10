@@ -1,0 +1,221 @@
+# Paaridele · Couples
+#
+# Iga kaart on plokk, mille ees on tühi rida:
+#
+#   [kaardi-id]
+#   et: Eestikeelne tekst
+#   en: English text
+#
+# UUS KAART: kirjuta id asemele [+]. Käsk "npm run cards" annab sellele ise järgmise vaba id.
+# Olemasoleva kaardi id-d ära muuda: selle järgi mäletab mäng lemmikuid ja ajalugu.
+# Kaardi kustutamiseks kustuta kogu plokk.
+# Teistsugune pealkiri ühele kaardile: [kaardi-id] Pealkiri | Title
+# Read, mis algavad märgiga #, on kommentaarid.
+#
+
+title: Küsimus | Question
+foot: • paaridele | • for couples
+
+[couples-032]
+et: Milline meie väikestest rituaalidest teeb su päeva paremaks?
+en: Which of our little rituals makes your day better?
+
+[couples-033]
+et: Mida sa tahaksid, et tähistaksime sagedamini?
+en: What would you like us to celebrate more often?
+
+[couples-034]
+et: Millal on mul õnnestunud sind toetada täpselt nii, nagu sul vaja oli?
+en: When did I support you in exactly the way you needed?
+
+[couples-035]
+et: Millise ühise mälestuse tahaksid ühele fotole jäädvustada?
+en: What moment we’ve shared would you like to capture in a single photo?
+
+[couples-036]
+et: Mida tahaksid nädalavahetusel koos teha, kui akna taga terve päev sajab?
+en: What would you like us to do together on a weekend when it rains all day?
+
+[couples-037]
+et: Mis on midagi, mida oled minu kõrval iseenda kohta avastanud?
+en: What have you learned about yourself while being with me?
+
+[couples-038]
+et: Milline ühine harjumus oleks meile mõlemale hea, aga nõuaks vähe vaeva?
+en: What habit would be good for both of us and easy to start?
+
+[couples-039]
+et: Millal sa viimati tundsid, et me oleme eriti hea tiim?
+en: When did you last feel that we made a particularly good team?
+
+[couples-040]
+et: Kuidas tahaksid, et me pärast väikest tüli uuesti teineteist leiaksime?
+en: How would you like us to reconnect after a small argument?
+
+[couples-041]
+et: Milline päevahetk võiks meil sagedamini ainult kahele jääda?
+en: Which part of the day would you like us to keep just for the two of us more often?
+
+[couples-042]
+et: Millise ühise õhtu planeeriksid, kui meil oleks kasutada ainult kümme eurot?
+en: What evening would you plan for us if we had only ten euros?
+
+[couples-043]
+et: Mis aitab sul aru saada, et ma kuulan sind päriselt?
+en: What tells you that I’m really listening to you?
+
+[couples-044]
+et: Kuidas muutub sinu soov läheduse järele siis, kui oled stressis?
+en: How does what you want from physical closeness change when you’re stressed?
+
+[couples-045]
+et: Milline oli hetk, mil ma üllatasin sind heas mõttes?
+en: What’s a moment when I surprised you in a good way?
+
+[couples-046]
+et: Mida võiksime teineteiselt julgemini küsida?
+en: What could we get better at asking each other for?
+
+[couples-047]
+et: Millist meie ühist nalja mäletad ka aastaid hiljem?
+en: Which of our inside jokes will you still remember years from now?
+
+[couples-048]
+et: Millise enda harjumuse üle tahaksid, et ma sind leebemalt tögaksin?
+en: What habit of yours would you like me to tease you about a little less?
+
+[couples-049]
+et: Kui õpiksime koos ühe uue oskuse, siis mis see oleks?
+en: If we learned one new skill together, what would it be?
+
+[couples-050]
+et: Mille pärast tahaksid, et ma sind sagedamini kiidaksin?
+en: What would you like me to compliment you on more often?
+
+[couples-051]
+et: Milline väike üllatus teeks su järgmisel tavalisel päeval rõõmsamaks?
+en: What little surprise would brighten your next ordinary day?
+
+[couples-001]
+et: Kuidas sa tead, et mul on halb päev olnud?
+en: How can you tell when I have had a bad day?
+
+[couples-002]
+et: Millise harjumuse, tegevuse või ütluse oled minult omandanud?
+en: What habit, activity or saying have you picked up from me?
+
+[couples-003]
+et: Mis aitab sul pärast tüli uuesti lähedust tunda?
+en: What helps you feel close again after an argument?
+
+[couples-004]
+et: Kas igapäevased tere hommikust ja head ööd sõnumid tunduvad sulle armsad või üleliigsed?
+en: Do you find daily good morning and good night messages sweet or unnecessary?
+
+[couples-005]
+et: Kas oled kunagi sõbrale rääkinud millestki, mida oma partneri juures imetled?
+en: Have you ever told a friend something you admire about your partner?
+
+[couples-006]
+et: Milles on sul kõige raskem teist inimest usaldada?
+en: What do you find hardest to trust another person with?
+
+[couples-007]
+et: Mida sa viimati kartsid teha, aga tegid siiski ära?
+en: What was the last thing you did even though it scared you?
+
+[couples-008]
+et: Kumb meist on sinu arvates halvem autojuht?
+en: Which of us do you think is the worse driver?
+
+[couples-009]
+et: Millist üritust või tähtpäeva sa igal juhul tähistad?
+en: What event or special occasion do you always celebrate?
+
+[couples-010]
+et: Mis teeb sinu arvates meie suhte tugevaks?
+en: What do you think makes our relationship strong?
+
+[couples-011]
+et: Mida sulle varem meeldis teha, aga enam ei meeldi?
+en: What is something you used to enjoy doing but no longer do?
+
+[couples-012]
+et: Kuidas lahendame tülisid?
+en: How do we resolve arguments?
+
+[couples-013]
+et: Mis on meie ühine nõrkus?
+en: What is our shared weakness?
+
+[couples-014]
+et: Mis teeb meid heaks tiimiks?
+en: What makes us a good team?
+
+[couples-015]
+et: Kuidas sulle meeldib, et sinust hoolimist näidatakse?
+en: How do you like someone to show that they care about you?
+
+[couples-016]
+et: Kuhu tahaksid koos minuga unistuste reisile minna?
+en: Where would you like us to go on our dream trip together?
+
+[couples-017]
+et: Kuidas sa sooviksid, et me koos kvaliteetaega veedaksime?
+en: How would you like us to spend quality time together?
+
+[couples-018]
+et: Mida sa tahaksid meie suhtes teadlikumalt teha?
+en: What would you like to be more intentional about in our relationship?
+
+[couples-019]
+et: Kuidas jagame kohustusi?
+en: How do we divide responsibilities?
+
+[couples-020]
+et: Mis sind rahustab?
+en: What calms you down?
+
+[couples-021]
+et: Milline ühine hobi meil on?
+en: What hobby do we enjoy together?
+
+[couples-022]
+et: Millised on sinu väärtused?
+en: What are your values?
+
+[couples-023]
+et: Kuidas su eks sind kirjeldaks?
+en: How would your ex describe you?
+
+[couples-024]
+et: Mis sind praegu sinu elus elevile ajab?
+en: What is something in your life that excites you right now?
+
+[couples-025]
+et: Millised kolm oskust sa valiksid, kui saaksid need kohe selgeks õppida?
+en: Which three skills would you choose if you could learn them instantly?
+
+[couples-026]
+et: Kui saaksid näha kümme aastat tulevikku, mida sa esimesena uuriksid?
+en: If you could see ten years into the future, what would you look at first?
+
+[couples-027]
+et: Kuidas mina saan sinu eesmärkide saavutamisele kaasa aidata?
+en: How can I help you achieve your goals?
+
+[couples-028]
+et: Nimeta kaks asja, mida tahaksid oma elu jooksul kindlasti teha.
+en: What are two things on your bucket list?
+
+[couples-029]
+et: Kas sul on mõni traditsioon?
+en: Do you have any traditions?
+
+[couples-030]
+et: Milline naljakas kiiks sul on?
+en: What is one of your funny quirks?
+
+[couples-031]
+et: Kui sul oleks miljon eurot, mille peaksid kohe ära kulutama, mida sa sellega teeksid?
+en: If you had a million euros that you had to spend immediately, what would you do with it?

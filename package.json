@@ -2,10 +2,12 @@
   "name": "jutumasin",
   "private": true,
   "scripts": {
-    "assets:version": "node scripts/version-assets.cjs",
+    "cards": "node scripts/cards.cjs",
+    "pretest": "node scripts/cards.cjs",
     "test": "node --test tests/cadence.test.cjs tests/locales.test.cjs && node tests/game.test.cjs && node tests/gestures.test.cjs && node tests/language.test.cjs && node tests/web-ads.test.cjs && node tests/card-idea.test.cjs",
+    "assets:version": "node scripts/version-assets.cjs",
     "android:branding": "node scripts/android-branding.cjs",
-    "pretest": "node scripts/version-assets.cjs --check"
+    "icons:party": "node scripts/party-icons.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1",

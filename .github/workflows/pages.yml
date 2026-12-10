@@ -20,15 +20,10 @@ jobs:
       - run: npm ci
       - run: google-chrome --version
       - run: npm test
-      - name: Assemble verified website
-        run: |
-          mkdir site
-          cp index.html privacy.html *.css *.js CNAME ads.txt app-ads.txt site/
-          cp -r assets locales privacy site/
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: site
+          path: web
   deploy:
     needs: verify
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

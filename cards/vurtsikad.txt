@@ -1,0 +1,233 @@
+# Vürtsikad · Spicy
+#
+# Iga kaart on plokk, mille ees on tühi rida:
+#
+#   [kaardi-id]
+#   et: Eestikeelne tekst
+#   en: English text
+#
+# UUS KAART: kirjuta id asemele [+]. Käsk "npm run cards" annab sellele ise järgmise vaba id.
+# Olemasoleva kaardi id-d ära muuda: selle järgi mäletab mäng lemmikuid ja ajalugu.
+# Kaardi kustutamiseks kustuta kogu plokk.
+# Teistsugune pealkiri ühele kaardile: [kaardi-id] Pealkiri | Title
+# Read, mis algavad märgiga #, on kommentaarid.
+#
+
+title: Küsimus | Question
+foot: • spicy | • spicy
+
+[spicy-035]
+et: Mis on kõige väiksem liigutus, mis paneb sind tahtma kellelegi lähemale nihkuda?
+en: What tiny gesture makes you want to move closer to someone?
+
+[spicy-036]
+et: Millal mõjub suudlus sinu jaoks paremini kui kompliment?
+en: When does a kiss work better for you than a compliment?
+
+[spicy-037]
+et: Millest sa aru saad, et pilk on juba flirt?
+en: How can you tell when a look has turned into flirting?
+
+[spicy-038]
+et: Mis teeb hommikusest suudlusest hea suudluse?
+en: What makes a morning kiss a good one?
+
+[spicy-039]
+et: Milline muusika muudab toa sinu jaoks kohe intiimsemaks?
+en: What music instantly makes a room feel more intimate to you?
+
+[spicy-040]
+et: Mis on sinu arvates kõige alahinnatum viis partnerile märku anda, et tahad tema lähedust?
+en: What’s the most underrated way to show a partner you want them close?
+
+[spicy-041]
+et: Milline täiesti süütu sõnapaar kõlab sinu meelest eriti vallatult?
+en: What completely innocent pair of words sounds especially suggestive to you?
+
+[spicy-042]
+et: Kumb mõjub sulle rohkem, ootamatu kallistus või kaua oodatud suudlus?
+en: Which gets to you more, an unexpected hug or a long-awaited kiss?
+
+[spicy-043]
+et: Millest su partner aru saab, et sul on täna tuju flirtida?
+en: How can your partner tell you’re in the mood to flirt?
+
+[spicy-044]
+et: Milline lõhn muudab inimese sinu jaoks eriti meeldejäävaks?
+en: What scent makes someone particularly memorable to you?
+
+[spicy-045]
+et: Millal muutub mänguline väljakutse sinu jaoks flirtimiseks?
+en: When does a playful challenge start to feel like flirting to you?
+
+[spicy-046]
+et: Kumb tekitab rohkem elevust, kui kaaslane planeerib terve õhtu või kui kumbki ei tea, kuidas see lõpeb?
+en: What’s more exciting, your date planning the whole night or neither of you knowing how it ends?
+
+[spicy-047]
+et: Millist riideeset tahaksid, et su kaaslane järgmisele kohtingule kannaks?
+en: What would you love to see your date wear next time?
+
+[spicy-048]
+et: Milline tahaksid, et oleks teie esimene ühine aeglane tants?
+en: What would you want your first slow dance together to be like?
+
+[spicy-049]
+et: Milline oleks flirtiv märguanne, millest saaksite seltskonnas aru ainult teie kaks?
+en: What flirty signal could the two of you share without anyone else in the room catching on?
+
+[spicy-050]
+et: Mis on kõige kuumem kompliment, mis pole üldse seotud välimusega?
+en: What’s the hottest compliment you can give that has nothing to do with looks?
+
+[spicy-051]
+et: Mis sulle rohkem mõjub, aeglane ootus või spontaanne esimene samm?
+en: What gets to you more, a slow build-up or a spontaneous first move?
+
+[spicy-052]
+et: Mida tahaksid järgmine kord koos proovida, mis oleks korraga veidi julge ja mõnus?
+en: What would you like to try together next time that feels a little bold and still comfortable?
+
+[spicy-053]
+et: Kuidas eelistad, et sulle antakse märku soovist teineteist suudelda?
+en: How do you like someone to let you know they want to kiss you?
+
+[spicy-054]
+et: Mis teeks võõras linnas peetud kohtingu sinu jaoks eriti meeldejäävaks?
+en: What would make a date in an unfamiliar city especially memorable for you?
+
+[spicy-001] Tegevus | Activity
+et: Sosista mulle kõrva seksikalt ühe pesuvahendi nimi.
+en: Whisper the name of a cleaning product seductively in my ear.
+
+[spicy-002]
+et: Kas oled kunagi kelleltki maasika saanud või kellelegi maasika teinud?
+en: Have you ever given or received a hickey?
+
+[spicy-003]
+et: Mis on kõige julgem sõnum, mille oled saatnud?
+en: What is the boldest message you have ever sent?
+
+[spicy-004]
+et: Kuidas sulle kõige rohkem flirtida meeldib?
+en: What is your favourite way to flirt?
+
+[spicy-005]
+et: Kas oled voodis pigem domineeriv või passiivne?
+en: Are you more dominant or passive in bed?
+
+[spicy-006]
+et: Nimeta kolm kohta peale voodi, kus sa sooviksid seksida.
+en: Name three places other than a bed where you would like to have sex.
+
+[spicy-007]
+et: Mida sa voodis kindlasti ei teeks?
+en: What would you definitely not do in bed?
+
+[spicy-008]
+et: Mida sa tahaksid voodis proovida, mida sa veel teinud ei ole?
+en: What would you like to try in bed that you have not tried yet?
+
+[spicy-009]
+et: Mis sind salaja erutab?
+en: What is your secret turn-on?
+
+[spicy-010]
+et: Milline on parim aeg päevas seksimiseks?
+en: What is the best time of day for sex?
+
+[spicy-011]
+et: Millist lihtsat komplimenti sa tahaksid sagedamini kuulda?
+en: What simple compliment would you like to hear more often?
+
+[spicy-012]
+et: Kas sa naeraksid või punastaksid, kui sinu otsinguajalugu avalikuks saaks?
+en: Would you laugh or blush if your search history became public?
+
+[spicy-013]
+et: Kust sulle meeldib, et sind puudutatakse?
+en: Where do you like to be touched?
+
+[spicy-014] Tegevus | Activity
+et: Vaadake teineteisele silma, kuni üks teist pilgutab.
+en: Look into each other’s eyes until one of you blinks.
+
+[spicy-015]
+et: Kas eelistad ise esimest sammu teha või lasta teisel seda teha?
+en: Do you prefer making the first move or letting the other person make it?
+
+[spicy-016]
+et: Kas sulle meeldib sosistamine?
+en: Do you like whispering?
+
+[spicy-017]
+et: Mis on sinu lemmikpoos voodis?
+en: What is your favourite position in bed?
+
+[spicy-018]
+et: Kas eelistad omavahel tegutseda hämaras või valges?
+en: Do you prefer being intimate in dim light or bright light?
+
+[spicy-019]
+et: Mis riietus on sinu meelest eriti atraktiivne?
+en: What outfit do you find especially attractive?
+
+[spicy-020] Tegevus | Activity
+et: See, kes kaarti ette loeb, võib panna käe teise reiele.
+en: The person reading this may place a hand on the other person’s thigh.
+
+[spicy-021]
+et: Mis on asi, mida sa kunagi voodis ei teeks, aga mis tundub erutav?
+en: What is something you would never do in bed but find exciting?
+
+[spicy-022]
+et: Kas sulle meeldib flirtides mänguliselt õrritada?
+en: Do you enjoy playful teasing when flirting?
+
+[spicy-023]
+et: Mis paneb sind partneri juures sulama?
+en: What is it about your partner that makes you melt?
+
+[spicy-024]
+et: Kas sulle meeldib, kui partner juhib?
+en: Do you like your partner taking the lead?
+
+[spicy-025]
+et: Kas sulle meeldib sõnumite teel flirtida?
+en: Do you enjoy flirting over text?
+
+[spicy-026]
+et: Mis muudab sind enesekindlaks?
+en: What makes you feel confident?
+
+[spicy-027]
+et: Kas sulle meeldib rollimäng?
+en: Do you enjoy role-play?
+
+[spicy-028]
+et: Kui tahaksime olla intiimsed ilma seksimata, mida me teeksime?
+en: If we wanted to be intimate without having sex, what would we do?
+
+[spicy-029]
+et: Kas eelistad vaikust või muusikat?
+en: Do you prefer silence or music?
+
+[spicy-030]
+et: Kus sulle kõige rohkem meeldib kahekesi olla?
+en: What is your favourite place to be alone together?
+
+[spicy-031]
+et: Kas sulle meeldib pikalt silmsidet hoida?
+en: Do you enjoy prolonged eye contact?
+
+[spicy-032]
+et: Mis on su lemmik eelmäng?
+en: What is your favourite kind of foreplay?
+
+[spicy-033]
+et: Kas sind on kunagi kinni seotud?
+en: Have you ever been tied up?
+
+[spicy-034]
+et: Kas naudid aeglast lähenemist või eelistad kohe asja juurde asuda?
+en: Do you enjoy a slow build-up or prefer to get straight to it?

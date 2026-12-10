@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'..');
+const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'../web');
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
@@ -41,7 +41,7 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
   assert.equal(await page.evaluate(()=>adRequests),1,'resizing never refreshes ads');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
- await page.screenshot({path:path.join(root,'test-results/side-ad-desktop.png')});
+ await page.screenshot({path:path.join(root,'../test-results/side-ad-desktop.png')});
  await page.locator('#openDate').click();
  await page.getByRole('button',{name:/^Kohtingukaardid\b/}).click();
  assert(await page.locator('#webAd').isVisible(),'desktop rail stays outside gameplay');
@@ -71,7 +71,7 @@ const fs=require('node:fs');const path=require('node:path');const root=path.reso
  assert.equal(await mobile.page.evaluate(()=>State.index),index);assert.equal(await mobile.page.evaluate(()=>State.viewMode),'game');
  await mobile.page.evaluate(()=>{breaks[1].afterAd();breaks[1].adBreakDone({breakStatus:'viewed'});});
  assert(await mobile.page.locator('#btnNext').isEnabled());
- await mobile.page.screenshot({path:path.join(root,'test-results/no-banner-phone.png')});
+ await mobile.page.screenshot({path:path.join(root,'../test-results/no-banner-phone.png')});
  await mobile.page.setViewportSize({width:1366,height:900});await mobile.page.waitForFunction(()=>adRequests===1);
  await mobile.page.close();
  for(const options of [{native:true},{block:true}]){

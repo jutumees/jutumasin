@@ -1,0 +1,277 @@
+# Kohtingukaardid · Dating
+#
+# Iga kaart on plokk, mille ees on tühi rida:
+#
+#   [kaardi-id]
+#   et: Eestikeelne tekst
+#   en: English text
+#
+# UUS KAART: kirjuta id asemele [+]. Käsk "npm run cards" annab sellele ise järgmise vaba id.
+# Olemasoleva kaardi id-d ära muuda: selle järgi mäletab mäng lemmikuid ja ajalugu.
+# Kaardi kustutamiseks kustuta kogu plokk.
+# Teistsugune pealkiri ühele kaardile: [kaardi-id] Pealkiri | Title
+# Read, mis algavad märgiga #, on kommentaarid.
+#
+
+title: Küsimus | Question
+foot: • kohtinguküsimused | • dating questions
+
+[dating-001]
+et: Mis on sinu lemmikmälestus mõnest kohtingust?
+en: What is your favourite memory from a date?
+
+[dating-002]
+et: Millal sa viimati kõhus liblikaid tundsid?
+en: When did you last feel butterflies in your stomach?
+
+[dating-003]
+et: Millist külge endas tahaksid oma partnerile rohkem näidata?
+en: What side of yourself would you like your partner to notice more?
+
+[dating-004]
+et: Millist nõu annaksid oma 18-aastasele minale?
+en: What advice would you give your 18-year-old self?
+
+[dating-005]
+et: Mis tegevus teeb sind suhtes kõige õnnelikumaks?
+en: What do you most enjoy doing together in a relationship?
+
+[dating-006]
+et: Kas eelistad kingitusi, kallistusi või komplimente?
+en: Do you prefer gifts, hugs or compliments?
+
+[dating-007]
+et: Mida sa minus esimesena märkasid?
+en: What did you notice about me first?
+
+[dating-008]
+et: Kuhu läheksid oma ideaalsel kohtinguõhtul?
+en: Where would you go for your ideal date night?
+
+[dating-009]
+et: Milline minu harjumus sulle meeldib?
+en: Which of my habits do you like?
+
+[dating-010]
+et: Mis paneb sind end suhtes turvaliselt tundma?
+en: What makes you feel secure in a relationship?
+
+[dating-011]
+et: Mida sa teed ainult siis, kui oled üksi?
+en: What is something you only do when you are alone?
+
+[dating-012]
+et: Mida sa tahad elus veel ära õppida?
+en: What else would you like to learn in life?
+
+[dating-013]
+et: Mis on kõige hullem kohtingukogemus, mis sul on olnud või millest oled kuulnud?
+en: What is the worst dating experience you have had or heard about?
+
+[dating-014]
+et: Kui su elu oleks film, mida publik hüüaks, et sa praegu tegema peaksid?
+en: If your life were a film, what would the audience be shouting for you to do right now?
+
+[dating-015]
+et: Kuhu läheksid oma unistuste reisil kahekesi?
+en: Where would you go on your dream trip for two?
+
+[dating-016]
+et: Mida sulle kõige rohkem kohtingul teha meeldib?
+en: What is your favourite thing to do on a date?
+
+[dating-017]
+et: Millal sa tundsid, et klapp on olemas?
+en: When did you first feel that we clicked?
+
+[dating-018]
+et: Millist komplimenti sulle kõige rohkem kuulda meeldib?
+en: What kind of compliment do you most enjoy hearing?
+
+[dating-019]
+et: Kohv või tee?
+en: Coffee or tea?
+
+[dating-020]
+et: Kas oled rohkem hommiku- või õhtuinimene?
+en: Are you more of a morning person or a night owl?
+
+[dating-021]
+et: Kas eelistad uhket ja kallist või lihtsat ja soodsat kohtingut?
+en: Do you prefer a fancy, expensive date or a simple, inexpensive one?
+
+[dating-022]
+et: Mida sa ootad ideaalselt suhtelt?
+en: What do you want from an ideal relationship?
+
+[dating-023]
+et: Kas eelistad spontaansust või planeerimist?
+en: Do you prefer spontaneity or planning?
+
+[dating-024]
+et: Kuidas sulle kõige rohkem meeldib kiindumust näidata?
+en: What is your favourite way to show affection?
+
+[dating-025]
+et: Kas sa usud hingesugulastesse?
+en: Do you believe in soulmates?
+
+[dating-026]
+et: Kas eelistad kodus olla või väljas käia?
+en: Do you prefer staying in or going out?
+
+[dating-027]
+et: Milline väike žest sind alati rõõmustab?
+en: What small gesture always cheers you up?
+
+[dating-028]
+et: Kas oled armukade tüüp?
+en: Are you the jealous type?
+
+[dating-029]
+et: Mis on parim kompliment, mida oled saanud?
+en: What is the best compliment you have ever received?
+
+[dating-030]
+et: Kas eelistad sügavaid vestlusi või nalja?
+en: Do you prefer deep conversations or joking around?
+
+[dating-031]
+et: Milline on su ideaalne nädalavahetus kahekesi?
+en: What would your ideal weekend together look like?
+
+[dating-032]
+et: Kas naudid rohkem üllatusi või rutiini ja planeeritud tegevusi?
+en: Do you prefer surprises or sticking to a routine and making plans?
+
+[dating-033]
+et: Mis on sinu lemmikmälestus meie ühisest ajast?
+en: What is your favourite memory of us together?
+
+[dating-034]
+et: Kuidas sulle meeldib stressi maandada?
+en: How do you like to unwind when you are stressed?
+
+[dating-035]
+et: Mis sulle eelmistes suhetes kõige rohkem meeldis?
+en: What did you like most about your previous relationships?
+
+[dating-036]
+et: Kas sa pead kellegi vastu veel vimma?
+en: Are you still holding a grudge against anyone?
+
+[dating-037]
+et: Millised on sinu kaks suurimat kahetsust elus?
+en: What are your two biggest regrets in life?
+
+[dating-038]
+et: Mis on sinu lemmikmälestus lapsepõlvest?
+en: What is your favourite childhood memory?
+
+[dating-039]
+et: Mis sind viimati marru ajas?
+en: What was the last thing that made you really angry?
+
+[dating-040]
+et: Millised on olnud sinu selle aasta parim ja halvim hetk?
+en: What have been your best and worst moments this year?
+
+[dating-041]
+et: Mis on kõige parem asi, mida oled oma vanematelt suhete kohta õppinud?
+en: What is the best thing you have learned about relationships from your parents?
+
+[dating-042]
+et: Kas sinu varasemad suhted on olnud pigem pikad või lühikesed?
+en: Have your past relationships usually been long-term or short-term?
+
+[dating-043]
+et: Kas kahetsed kellegagi magamist?
+en: Is there anyone you regret sleeping with?
+
+[dating-044]
+et: Kas on mõni kuulsus, kellega sa magaksid, kui võimalus tekiks?
+en: Is there a celebrity you would sleep with if you had the chance?
+
+[dating-045]
+et: Mida inimesed sinu kohta esmamulje põhjal sageli valesti arvavad?
+en: What do people often get wrong about you when they first meet you?
+
+[dating-046]
+et: Mida sooviksid oma seksielus rohkem?
+en: What would you like more of in your sex life?
+
+[dating-047]
+et: Mis sind erutab, millest sa pole mulle veel rääkinud?
+en: Share something that turns you on that you have not told me about yet.
+
+[dating-048]
+et: Kui tihti sa sooviksid intiimne olla?
+en: How often would you like to be intimate?
+
+[dating-049]
+et: Kuidas sa kirjeldaksid mind teistele inimestele?
+en: How would you describe me to other people?
+
+[dating-050]
+et: Mis kehaosa sind enda juures kõige rohkem häirib?
+en: Which part of your body bothers you the most?
+
+[dating-051]
+et: Kui sul oleks kiiresti raha vaja, kuidas sa selle saaksid?
+en: If you needed money quickly, how would you get it?
+
+[dating-052]
+et: Mida tahaksid kindlasti elus kogeda?
+en: What is something you definitely want to experience in life?
+
+[dating-053]
+et: Milline partneri kehaosa sulle kõige rohkem meeldib?
+en: Which part of your partner’s body do you like most?
+
+[dating-054]
+et: Kui miski ei hoiaks sind Eestis, siis kus sa elaksid?
+en: If you had no reason to stay in Estonia, where would you live?
+
+[dating-055]
+et: Mis ajas sind viimati nii naerma, et peaaegu oleksid püksi pissinud?
+en: What was the last thing that made you laugh so hard you nearly wet yourself?
+
+[dating-056]
+et: Kui sõbrad peaksid sind kolme sõnaga kirjeldama, mis need oleksid?
+en: If your friends had to describe you in three words, what would they be?
+
+[dating-057]
+et: Millist kodutööd sa kõige rohkem vihkad?
+en: Which household chore do you hate most?
+
+[dating-058]
+et: Nimeta kaks asja, mida sa oma elus kindlasti teha ei taha.
+en: Name two things you would never want to do in your lifetime.
+
+[dating-059] Tegevus | Activity
+et: Sosista mulle kõrva seksikalt ühe pesuvahendi nimi.
+en: Whisper the name of a cleaning product seductively in my ear.
+
+[dating-060]
+et: Milline riietus on sinu arvates eriti atraktiivne?
+en: What outfit do you find especially attractive?
+
+[dating-061]
+et: Kas hääle atraktiivsus on sulle tähtis?
+en: Is an attractive voice important to you?
+
+[dating-062]
+et: Milline väike luksus on sinu jaoks tegelikult väga oluline?
+en: What small luxury is actually very important to you?
+
+[dating-063]
+et: Mis on kõige ootamatum kompliment, mida oled saanud?
+en: What is the most unexpected compliment you have received?
+
+[dating-064]
+et: Kas sulle meeldib minuga rohkem suhelda päriselus või sõnumite teel?
+en: Do you prefer talking to me in person or over text?
+
+[dating-065]
+et: Millist mustrit sa ei taha enam oma suhetes korrata?
+en: What pattern would you like to stop repeating in your relationships?

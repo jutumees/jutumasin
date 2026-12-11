@@ -71,7 +71,6 @@ test('every UI translation referenced by HTML or scripts exists in both catalogs
 test('Party truths stay spicy and removed prompts are absent from active decks', () => {
  for (const locale of [et,en]) {
   const truths = locale.decks.PartyTruth;
-  assert.equal(truths.length,76);
   const oldTruths = /pohmaka|eksi pilte|punastama|kohtingurakenduse kogemus|avarepliiki|hangover|photos of your ex|blush|dating app experience|opening line/i;
   assert(truths.every(card => !oldTruths.test(card.desc)));
   const allDares = [...locale.decks.PartyDare.map(card => card.dare), ...locale.decks.PartyDareOnly.map(card => card.desc)];

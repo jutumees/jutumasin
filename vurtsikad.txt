@@ -36,25 +36,11 @@ Kas naudid pikalt silmsidet?
 Mis on su lemmik eelmäng?
 Kas sind on kunagi kinni seotud?
 Kas naudid aeglast lähenemist või tahaksid vahele jätta?
-
-# ----- Need kaardid lisas AI 9.12.2026 (pakk pidi olema 50 kaarti). Kustuta, mis ei meeldi. -----
 Mis on kõige väiksem liigutus, mis paneb sind tahtma kellelegi lähemale nihkuda?
-Millal mõjub suudlus sinu jaoks paremini kui kompliment?
-Millest sa aru saad, et pilk on juba flirt?
-Mis teeb hommikusest suudlusest hea suudluse?
 Milline muusika muudab toa sinu jaoks kohe intiimsemaks?
 Mis on sinu arvates kõige alahinnatum viis partnerile märku anda, et tahad tema lähedust?
 Milline täiesti süütu sõnapaar kõlab sinu meelest eriti vallatult?
-Kumb mõjub sulle rohkem, ootamatu kallistus või kaua oodatud suudlus?
 Millest su partner aru saab, et sul on täna tuju flirtida?
-Milline lõhn muudab inimese sinu jaoks eriti meeldejäävaks?
-Millal muutub mänguline väljakutse sinu jaoks flirtimiseks?
-Kumb tekitab rohkem elevust, kui kaaslane planeerib terve õhtu või kui kumbki ei tea, kuidas see lõpeb?
-Millist riideeset tahaksid, et su kaaslane järgmisele kohtingule kannaks?
-Milline tahaksid, et oleks teie esimene ühine aeglane tants?
-Milline oleks flirtiv märguanne, millest saaksite seltskonnas aru ainult teie kaks?
-Mis on kõige kuumem kompliment, mis pole üldse seotud välimusega?
-Mis sulle rohkem mõjub, aeglane ootus või spontaanne esimene samm?
-Mida tahaksid järgmine kord koos proovida, mis oleks korraga veidi julge ja mõnus?
-Kuidas eelistad, et sulle antakse märku soovist teineteist suudelda?
-Mis teeks võõras linnas peetud kohtingu sinu jaoks eriti meeldejäävaks?
+Kas sulle meeldib, kui sind voodis juhitakse või juhid ise?
+Kas sulle meeldib, kui partner teeb häält?
+Tegevus: Hinga õrnalt kaela peale 10 sekundit.

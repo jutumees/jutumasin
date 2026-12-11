@@ -947,3 +947,24 @@ body:not([data-view="menu"]) .ageBadge{ visibility:hidden; }
   font-size:17px; font-weight:900; letter-spacing:.04em; color:var(--text);
   background:rgba(255,77,166,.12); border:1px solid rgba(255,77,166,.45); box-shadow:none;
 }
+
+/* Wheel polish: glass sheen, gentle idle glow, livelier pointer while spinning, soft ring on landing. */
+.wheelDisc::before{ content:""; position:absolute; inset:0; z-index:1; border-radius:50%; pointer-events:none;
+  background:radial-gradient(120% 90% at 30% 12%,rgba(255,255,255,.16),rgba(255,255,255,.04) 38%,transparent 56%),
+             radial-gradient(circle at 50% 50%,transparent 62%,rgba(0,0,0,.18) 100%); }
+.wheelFrame{ animation:wheel-breathe 5.5s ease-in-out infinite; }
+@keyframes wheel-breathe{ 0%,100%{ box-shadow:0 0 26px rgba(255,77,166,.18),0 18px 50px #0a0317 } 50%{ box-shadow:0 0 42px rgba(255,77,166,.32),0 18px 50px #0a0317 } }
+.wheelFrame.spinning{ animation:none; box-shadow:0 0 46px rgba(255,77,166,.38),0 18px 50px #0a0317; }
+.wheelFrame.landed{ animation:wheel-glow 700ms ease-in-out infinite alternate; }
+.wheelPointer{ transition:filter .4s; }
+.wheelFrame.spinning .wheelPointer{ filter:drop-shadow(0 3px 4px #210c39) drop-shadow(0 0 8px rgba(255,77,166,.7)); }
+.wheelPointer.tick{ animation:pointer-tick 160ms cubic-bezier(.3,1.6,.5,1); }
+.wheelHub{ transition:opacity .25s, box-shadow .4s; box-shadow:0 2px 8px #140021, inset 0 1px 0 rgba(255,255,255,.12); }
+.wheelHub{ animation:hub-twinkle 3.2s ease-in-out infinite; }
+@keyframes hub-twinkle{ 0%,100%{ color:#ffd1ea; text-shadow:none } 50%{ color:#fff; text-shadow:0 0 10px rgba(255,77,166,.8) } }
+.wheelFrame.spinning .wheelHub{ box-shadow:0 2px 8px #140021, 0 0 18px rgba(255,77,166,.45); }
+.wheelFrame::after{ content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:0;
+  border:2px solid rgba(255,159,210,.7); opacity:0; }
+.wheelFrame.landed::after{ animation:wheel-ring 1s var(--ease-out) both; }
+@keyframes wheel-ring{ from{ opacity:.8; scale:1 } to{ opacity:0; scale:1.14 } }
+@media (prefers-reduced-motion:reduce){ .wheelFrame,.wheelHub,.wheelFrame.landed::after{ animation:none; } }

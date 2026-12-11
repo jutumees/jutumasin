@@ -7,6 +7,11 @@
   ];
   const FONT = '"Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, Arial, sans-serif';
   const easeOut = t => 1 - Math.pow(1 - t, 4);
+  // Tiny wind-up backwards before the spin, then a long ease-out.
+  const windUp = .07;
+  const spinEase = t => t < windUp
+    ? -.0018 * Math.sin(Math.PI * t / windUp)
+    : easeOut((t - windUp) / (1 - windUp));
 
   window.PartyWheel = class {
     constructor(canvas){
@@ -59,6 +64,15 @@
         ctx.lineWidth = 3;
         ctx.strokeStyle = 'rgba(10,0,12,.45)';
         ctx.stroke();
+        // Fine light line on each slice border for a crisp, finished edge.
+        if(players.length > 1){
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(angle - step / 2) * radius * .16, Math.sin(angle - step / 2) * radius * .16);
+          ctx.lineTo(Math.cos(angle - step / 2) * rim, Math.sin(angle - step / 2) * rim);
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = 'rgba(255,233,245,.22)';
+          ctx.stroke();
+        }
 
         ctx.save();
         ctx.rotate(angle);
@@ -86,6 +100,11 @@
       shade.addColorStop(0, 'rgba(0,0,0,0)');
       shade.addColorStop(1, 'rgba(0,0,0,.32)');
       ctx.beginPath(); ctx.arc(0, 0, rim, 0, turn); ctx.fillStyle = shade; ctx.fill();
+      // Soft centre glow behind the hub.
+      const core = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * .34);
+      core.addColorStop(0, 'rgba(255,200,230,.16)');
+      core.addColorStop(1, 'rgba(255,200,230,0)');
+      ctx.beginPath(); ctx.arc(0, 0, radius * .34, 0, turn); ctx.fillStyle = core; ctx.fill();
 
       // Clean dark rim with a fine light edge on both sides and a peg at every slice border.
       const band = radius - rim;
@@ -125,6 +144,7 @@
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const duration = reduced ? 1 : 7000 + Math.random() * 1200;
       const began = performance.now();
+      this.frame.classList.add('spinning');
       let lastSlice = Math.floor(start / slice);
       this.token = {};
       const token = this.token;
@@ -133,7 +153,7 @@
         const frame = now=>{
           if(token !== this.token) return resolve(false);
           const t = Math.min(1, (now - began) / duration);
-          const deg = start + (end - start) * easeOut(t);
+          const deg = start + (end - start) * (reduced ? t : spinEase(t));
           this.canvas.style.transform = `rotate(${deg}deg)`;
           const current = Math.floor((deg + slice / 2) / slice);
           if(current !== lastSlice && this.pointer && !reduced){
@@ -147,6 +167,7 @@
         };
         this.raf = requestAnimationFrame(frame);
       }).then(done=>{
+        this.frame.classList.remove('spinning');
         if(!done) return;
         this.rotation = end % 360;
         this.canvas.style.transform = `rotate(${this.rotation}deg)`;
@@ -169,7 +190,7 @@
       cancelAnimationFrame(this.raf);
       clearTimeout(this.revealTimer);
       this.spinning = false;
-      this.frame.classList.remove('landed');
+      this.frame.classList.remove('landed', 'spinning');
       if(this.winner >= 0){ this.winner = -1; this.render(); }
     }
   };
